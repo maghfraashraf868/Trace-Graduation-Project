@@ -292,11 +292,6 @@ const navSections: NavSection[] = [
         icon: <FolderIcon />,
       },
       {
-        label: 'Honeytokens',
-        href: '/honeytokens',
-        icon: <EyeIcon />,
-      },
-      {
         label: 'AI Estate',
         href: '/ai-estate',
         icon: <EyeIcon />,

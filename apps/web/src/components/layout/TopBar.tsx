@@ -29,7 +29,6 @@ const routeLabels: Record<string, { title: string; description: string }> = {
   '/copilot': { title: 'AI Copilot', description: 'AI-assisted investigation and triage' },
   '/playbooks': { title: 'Playbooks', description: 'Automated response and SOAR workflows' },
   '/marketplace': { title: 'Marketplace', description: 'Plugins, integrations, and content packs' },
-  '/honeytokens': { title: 'Honeytokens', description: 'Deception assets and trip-wire alerts' },
   '/ai-estate': { title: 'AI Estate', description: 'Observed AI apps, agents, MCP servers, keys and grants' },
   '/purple-team': { title: 'Purple Team', description: 'Adversary emulation and detection coverage' },
   '/connectors': { title: 'Connectors', description: 'Security tool integrations' },

@@ -56,7 +56,6 @@ const OSQUERY_TLS_HOST = process.env.OSQUERY_TLS_URL || 'http://localhost:8090';
 // host port rather than a compose service name: a developer who started them
 // gets a working page, and a deployment that did not start them gets a
 // connection error rather than a 404 from the console itself.
-const HONEYTOKENS_HOST = process.env.HONEYTOKENS_URL || 'http://localhost:8008';
 const PURPLE_TEAM_HOST = process.env.PURPLE_TEAM_URL || 'http://localhost:8006';
 
 const nextConfig = {
@@ -121,7 +120,6 @@ const nextConfig = {
     NEXT_PUBLIC_TENANT_ID:
       process.env.NEXT_PUBLIC_TENANT_ID || '00000000-0000-0000-0000-000000000001',
     NEXT_PUBLIC_PURPLE_TEAM_API: process.env.NEXT_PUBLIC_PURPLE_TEAM_API || '',
-    NEXT_PUBLIC_HONEYTOKENS_URL: process.env.NEXT_PUBLIC_HONEYTOKENS_URL || '',
     NEXT_PUBLIC_OSQUERY_TLS_URL: process.env.NEXT_PUBLIC_OSQUERY_TLS_URL || '',
     NEXT_PUBLIC_APP_VERSION: APP_VERSION,
   },
@@ -236,14 +234,6 @@ const nextConfig = {
       // `NEXT_PUBLIC_*` value is inlined at build time, so setting it on a
       // published image does nothing: the pages could not be fixed by
       // configuration at all.
-      {
-        source: '/api/v1/honeytokens/:path*',
-        destination: `${HONEYTOKENS_HOST}/api/v1/honeytokens/:path*`,
-      },
-      {
-        source: '/api/v1/honeytokens',
-        destination: `${HONEYTOKENS_HOST}/api/v1/honeytokens`,
-      },
       {
         source: '/api/v1/purple-team/:path*',
         destination: `${PURPLE_TEAM_HOST}/api/v1/purple-team/:path*`,
