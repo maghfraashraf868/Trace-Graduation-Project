@@ -55,7 +55,6 @@ jobs:
       - run: terraform init -backend=false
       - run: terraform validate
 
-  # .Values.purpleTeam, none of which existed in values.yaml. `helm template`
   # failed on a nil pointer, so the chart could not be rendered at all — and
   # nothing in CI ever tried, which is why it stayed that way. Rendering it is
   # the cheapest possible proof that the documented install path exists.
@@ -87,7 +86,6 @@ jobs:
             --set backup.enabled=true \
             --set backup.s3.bucket=s3://example \
             --set backup.encryption.existingSecret=aisoc-backup-secret \
-            --set purpleTeam.enabled=true \
             --set networkPolicy.enabled=true \
             > /tmp/full.yaml
 
@@ -124,7 +122,6 @@ jobs:
           # Every optional component must actually appear when enabled,
           # otherwise the flags are decorative.
           names = {d["metadata"]["name"] for d in full}
-          for want in ("purple-team", "ueba"):
               assert any(want in n for n in names), f"{want} missing from the full render"
           print("optional components: ok")
           PY

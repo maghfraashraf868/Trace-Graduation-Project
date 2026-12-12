@@ -297,8 +297,6 @@ const navSections: NavSection[] = [
         icon: <EyeIcon />,
       },
       {
-        label: 'Purple Team',
-        href: '/purple-team',
         icon: <ShieldIcon />,
       },
     ],

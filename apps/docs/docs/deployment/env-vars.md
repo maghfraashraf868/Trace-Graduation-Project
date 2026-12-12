@@ -186,7 +186,6 @@ even under `FORCE ROW LEVEL SECURITY`. See
 
 #### The four services that manage their own schema
 
-`honeytokens`, `osquery-tls`, `purple-team` and `ueba` run their own alembic
 chain rather than the API's SQL runner, and until now each applied it as
 whatever DSN the operator supplied — so their migration and runtime
 credentials were the same one. Pointing such a service at the owner turned off
@@ -200,13 +199,11 @@ with a warning on stderr:
 |---------|-----------------------|-------------|
 | `honeytokens` | `HONEYTOKEN_DATABASE_MIGRATION_URL`, then `DATABASE_MIGRATION_URL` | `DATABASE_URL`, then `HONEYTOKEN_DATABASE_URL` |
 | `osquery-tls` | `AISOC_OSQUERY_TLS_DATABASE_MIGRATION_URL`, then `DATABASE_MIGRATION_URL` | `DATABASE_URL`, then `AISOC_OSQUERY_TLS_DATABASE_URL` |
-| `purple-team` | `PURPLE_TEAM_DATABASE_MIGRATION_URL`, then `DATABASE_MIGRATION_URL` | `DATABASE_URL`, then `PURPLE_TEAM_DATABASE_URL` |
 | `ueba` | `UEBA_DATABASE_MIGRATION_URL`, then `DATABASE_MIGRATION_URL` | `DATABASE_URL`, then `UEBA_DATABASE_URL` |
 
 Two things changed alongside, both of which an operator can observe:
 
 - **The unprefixed `DATABASE_URL` now reaches all four.** `honeytokens`,
-  `purple-team` and `osquery-tls` previously read only their prefixed
   spelling, while `docker-compose.yml` set the unprefixed one — so the
   variable was inert and each fell back to a default naming the *owner*. The
   prefixed spelling still works; the unprefixed one wins when both are set.
@@ -214,7 +211,6 @@ Two things changed alongside, both of which an operator can observe:
   and so on). They share one database in the default deployment and used to
   share one `alembic_version`, so the second chain to run believed it was
   already at head — measured: after `ueba` reached `0002`, `honeytokens
-  alembic upgrade head` ran zero migrations and `purple-team` failed applying
   its RLS revision to tables that had never been created. An existing
   deployment is adopted automatically on the next `alembic upgrade`: the
   recorded version is copied into the per-chain table when, and only when,
@@ -282,7 +278,6 @@ its migrations do not create.
 |----------|---------|-------------|
 | `REALTIME_BASE_URL` | `http://realtime:8086` | Internal URL the API uses to fan out push events |
 | `REALTIME_INTERNAL_TOKEN` | — | Shared secret with the realtime service for internal RPC |
-| `AISOC_CORS_ORIGINS` | _(uses service default)_ | Canonical, repo-wide, comma-separated CORS allow-list. Applies to every API, agent, ingest, enrichment, realtime, UEBA, honeytoken, purple-team, and connectors process. See [CORS configuration](#cors-configuration) below for the full rules. |
 | `CORS_ORIGINS` | `http://localhost:3000,http://localhost:3001` | Legacy alias kept for backwards compatibility. `AISOC_CORS_ORIGINS` takes precedence when both are set. |
 | `OTEL_ENDPOINT` | — | OTLP collector endpoint |
 | `MAX_TENANTS` | `1000` | Hard cap for multi-tenant deployments |
@@ -514,23 +509,11 @@ All variables use the `HONEYTOKEN_` prefix.
 
 ---
 
-## Purple Team service (`services/purple-team`)
 
-Source: [`services/purple-team/app/core/config.py`](https://github.com/beenuar/AiSOC/blob/main/services/purple-team/app/core/config.py)
 
-All variables use the `PURPLE_TEAM_` prefix.
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `PURPLE_TEAM_DATABASE_URL` | `postgresql+asyncpg://aisoc:aisoc@localhost:5432/aisoc` | Postgres DSN for emulation runs and findings |
-| `PURPLE_TEAM_CALDERA_URL` | `http://localhost:8888` | Caldera server URL |
-| `PURPLE_TEAM_CALDERA_API_KEY` | `ADMIN123` | **Rotate before going live.** Caldera REST API key |
-| `PURPLE_TEAM_ART_REPO_PATH` | `/opt/atomic-red-team` | Filesystem path to the Atomic Red Team checkout |
-| `PURPLE_TEAM_ART_ATOMICS_PATH` | `/opt/atomic-red-team/atomics` | Path to the `atomics/` directory inside ART |
-| `PURPLE_TEAM_OTEL_ENDPOINT` | `http://localhost:4317` | OTLP collector endpoint |
-| `PURPLE_TEAM_SERVICE_NAME` | `aisoc-purple-team` | OTel service name |
-| `PURPLE_TEAM_HOST` | `0.0.0.0` | HTTP listener interface |
-| `PURPLE_TEAM_PORT` | `8006` | HTTP listener port |
 
 ---
 
@@ -615,7 +598,6 @@ The Python helper at [`services/api/app/core/cors.py`](https://github.com/beenua
 
 Outside production the same combination logs a warning and silently disables credentials — local dev stays usable when someone exports `CORS_ORIGINS=*`.
 
-The `honeytokens`, `purple-team`, and `ueba` services run with `allow_credentials=false` by design (no session cookies cross-origin), so wildcard origins are allowed there even in production — useful when honeytoken trip pixels are fetched from arbitrary origins.
 
 ### Go services (`ingest`, `enrichment`) and the realtime service (`realtime`)
 
@@ -671,12 +653,9 @@ KAFKA_TOPIC=security.events
 DATABASE_DSN=postgres://aisoc:changeme@localhost:5432/aisoc?sslmode=disable
 JWT_SECRET=${JWT_SECRET}
 
-# --- UEBA / Honeytokens / Purple Team ---
 UEBA_DATABASE_URL=${DATABASE_URL}
 HONEYTOKEN_DATABASE_URL=${DATABASE_URL}
 HONEYTOKEN_ALERT_WEBHOOK_SECRET=$(openssl rand -hex 32)
-PURPLE_TEAM_DATABASE_URL=${DATABASE_URL}
-PURPLE_TEAM_CALDERA_API_KEY=...
 
 # --- Web ---
 # Where the console's server proxies to. Read at container start, so these

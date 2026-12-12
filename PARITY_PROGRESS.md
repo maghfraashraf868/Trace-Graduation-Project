@@ -287,7 +287,6 @@ drifting `install.sh` to 11 and watching the gate name it.
 | `POST /{framework}/collect` could have been another no-op | It writes **real evidence rows** from real platform state: audit-log depth, RLS table count, credential-key configuration, passkey enrolment. **10 of 24 controls**, every id read out of `FRAMEWORKS`. The other 14 report `manual` |
 | The case report pane fetched a route nobody had written | `GET /cases/{id}/investigations/{run_id}/report.md`, proxied to the agents service with the same two-step tenant scoping the sibling route uses, which that route shipped without (GHSA-x2gf-3p79-wvgm) |
 | Two agents handlers on `/api/v1/investigations/{run_id}`, each reading its own store | `router.py`'s pair moved to `/api/v1/agent-runs`. It had no caller; `investigate.py` owns the lifecycle and its report routes, so it keeps the canonical path and the status poll now reads the store that is written |
-| honeytokens and purple-team had no rewrite | Added, and the `NEXT_PUBLIC_*` bases removed: Next inlines those at build time, so a published image could not be pointed anywhere by configuration |
 | 5 dead client functions | Deleted (`agentsApi.investigate`, `.getInvestigation`, `.streamInvestigation`, `graphApi.getPaths`, `.getBlastRadius`, `alertsApi.getTimeline`). The plan said seven; six is what no route served **and** nothing called |
 
 ### Two gate defects found on the way

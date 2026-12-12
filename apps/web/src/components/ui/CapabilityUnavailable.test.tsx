@@ -11,7 +11,6 @@
  * the same shape ("Could not load FIM summary").
  *
  * Retry is the one action guaranteed not to work, so the test asserts its
- * absence as well as the sentence. `/purple-team` and `/honeytokens`
  * already get this right — *"This is not a report of zero coverage"* — and
  * are the pattern.
  */

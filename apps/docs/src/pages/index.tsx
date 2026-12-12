@@ -69,7 +69,6 @@ const FEATURES = [
       'HMAC-SHA256 signed deceptive credentials (URL, file, AWS key, email) with first-touch webhook alerting.',
   },
   {
-    title: 'Purple Team',
     description:
       'Atomic Red Team YAML parser, Caldera executor, ATT&CK coverage heatmap, and tabletop sessions.',
   },
@@ -160,7 +159,6 @@ const COMPARE_ROWS: ReadonlyArray<{ feature: string; cells: CompareCell[] }> = [
     ],
   },
   {
-    feature: 'MITRE ATT&CK heatmap + purple-team emulation',
     cells: [
       { kind: 'yes', label: 'Built-in' },
       { kind: 'caveat', label: 'Partial' },
@@ -255,7 +253,6 @@ export default function Home(): React.JSX.Element {
   return (
     <Layout
       title={siteConfig.title}
-      description="An open-source AI SOC platform. Agent decisions are recorded in an investigation ledger and a public eval harness is run on every PR targeting main / develop. MIT-licensed and self-hostable, with built-in UEBA, honeytokens, purple-team emulation, and SOC 2 / ISO 27001 / NIST CSF compliance reporting.">
       <HomepageHeader />
       <main>
         <ComparisonTable />

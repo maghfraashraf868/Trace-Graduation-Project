@@ -8,7 +8,6 @@ name: Compose Smoke
 #
 # Strategy: pull-by-default. Services with published images on GHCR
 # (`AISOC_VERSION=main`) are pulled; the two unpublished default-profile
-# services (`purple-team`) are built locally. Profile-gated
 # services (osquery, connectors, chatops, monitoring) are intentionally
 # excluded — they are exercised by their own publish workflows.
 #

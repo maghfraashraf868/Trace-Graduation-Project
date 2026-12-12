@@ -179,7 +179,6 @@ The model:
 3. RLS policies on tenant-scoped tables enforce `tenant_id = current_tenant_id()`.
 4. `FORCE ROW LEVEL SECURITY` is set on every one of them, so the *table owner* is also subject to the policy.
 
-[`002_rls.sql`](https://github.com/beenuar/AiSOC/blob/main/services/api/migrations/002_rls.sql) introduced this for six tables. [`060_rls_coverage.sql`](https://github.com/beenuar/AiSOC/blob/main/services/api/migrations/060_rls_coverage.sql) extended it to the rest of the API chain, and the four services that manage their own schema (honeytokens, osquery-tls, purple-team, ueba) each carry a matching alembic revision. Coverage went from **31 of 95 tenant-scoped tables to 92 of 95**. Run `python scripts/check_tenant_query_predicates.py --inventory` for the live figure rather than trusting this one.
 
 The three that remain are named rather than rounded away: `users` is excluded deliberately (below), and `case_tasks` / `case_timeline` are ORM models that no migration creates, so there is no table to protect.
 
@@ -246,13 +245,11 @@ Every service runs as the scoped runtime role. Nothing needs a cross-tenant cred
 | `ingest` (Go, `DATABASE_DSN`) | runtime | Writes inbox events for every tenant on an unbound session; the fail-open arm admits them. |
 | `fusion` | runtime | Promotes alerts across tenants, unbound. |
 | `agents` | runtime | Binds a tenant in the ledger, hunt store and LLM resolver; unbound elsewhere. |
-| `actions`, `connectors`, `threatintel`, `honeytokens`, `purple-team`, `ueba`, `osquery-tls` | runtime | DML only. `osquery-tls` resolves a node's tenant *from* its enrolment key, so that lookup is unbound by necessity. |
 | retention purge / hunt scheduler / tenant deletion (in-process in `api`) | runtime, unbound | Cross-tenant by design, and now assert that no tenant is bound before sweeping. |
 | migration runner, `alembic`, `scripts/backup.sh` | owner | DDL, and a dump that has to read and rewrite tables the runtime role cannot. |
 
 #### The four services that apply their own chain
 
-`honeytokens`, `osquery-tls`, `purple-team` and `ueba` manage their own schema through alembic, and the row above only holds because each now resolves a *migration* credential separately from its runtime one. Until it did, both came from the same variable: an operator pointing such a service at the owner lost row-level security on the twelve tables those chains own, and the deployment surface still read as compliant.
 
 Set both per service — see [the table in Env vars](../deployment/env-vars#the-four-services-that-manage-their-own-schema). Leaving the migration variable unset still works and prints a warning on stderr naming what will happen; under the DML-only role the first `CREATE TABLE` fails with `permission denied for schema public`.
 
@@ -283,7 +280,6 @@ So the rule across every service is:
 - **The authoritative tenant is the authenticated principal's.** In
   `services/api` that is `CurrentUser.tenant_id`. In the services the browser
   reaches directly (`agents`, `fusion`, `osquery-tls`) and the
-  service-to-service ones (`honeytokens`, `purple-team`, `ueba`), it is
   resolved by `app/security/tenant_scope.py`, which accepts either a console
   session — the first-party HS256 access token, whose verified `tenant_id`
   claim is authoritative — or a trusted service declaring the tenant it acts
@@ -593,7 +589,6 @@ The important security properties:
 
 - **Production wildcard guard.** The shared CORS helper (`services/api/app/core/cors.py`, vendored byte-identical into every Python service) and the TypeScript guard in `services/realtime/src/index.ts` **refuse to start** if the allow-list contains `*` while credentials are enabled and `AISOC_ENV` / `ENVIRONMENT` / `APP_ENV` is `production` or `prod`. This blocks the canonical CORS misconfiguration — wildcard origin + `Access-Control-Allow-Credentials: true` — before the deploy ever serves a request.
 - **Dev convenience without footguns.** Outside production the same combination logs a warning and silently disables credentials so a stray `export CORS_ORIGINS=*` doesn't break local development.
-- **Per-service credential posture.** The `api`, `agents`, `connectors`, and `realtime` services run with credentials enabled because the browser console sends a session cookie. The `ueba`, `honeytokens`, and `purple-team` services run with `allow_credentials=false` and are safe with wildcard origins even in production. The Go services (`ingest`, `enrichment`) are token-authenticated per request and also run without credentials.
 - **No per-service drift.** Adding a new console subdomain means setting `AISOC_CORS_ORIGINS` once at the deployment layer — no code change in any service.
 
 ## Outbound traffic — SSRF guard

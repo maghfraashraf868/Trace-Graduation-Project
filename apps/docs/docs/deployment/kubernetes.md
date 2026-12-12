@@ -170,7 +170,6 @@ cosign verify \
 ## Scaling
 
 The chart deploys `api`, `ingest`, `enrichment`, `alert-fusion`, `agents`,
-`web` and `realtime`; `ueba`, `honeytokens` and `purpleTeam` are off by
 default. There is no `mcp` deployment — the MCP server runs inside the API.
 
 ```bash

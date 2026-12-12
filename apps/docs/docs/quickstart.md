@@ -234,7 +234,6 @@ CI all mean.
 ## Path B — the full stack
 
 Use this when you want to hack on AiSOC itself, run the eval harness, or
-exercise UEBA / Honeytokens / Purple Team / MCP.
 
 ```bash
 make up-full
@@ -247,7 +246,6 @@ exist in this profile), and waits for every container to report healthy.
 ### What is in which profile
 
 Most non-CORE services sit behind a compose profile, so a bare
-`docker compose up -d` starts neither UEBA nor Honeytokens nor Purple Team.
 `make up` and `make up-full` are the supported spellings for the first two
 rows, and additionally wait for health, which a bare `docker compose up -d`
 does not.
@@ -256,7 +254,6 @@ does not.
 | --- | --- |
 | *(default — CORE)* | **postgres** (5432) · **redis** (6379) · **zookeeper** · **kafka** (9092) · **qdrant** (6333) · **litellm** (4000, LLM gateway) · **ollama** (11434, local model) · **ollama-pull** (one-shot model fetch) · **ingest-worker** (8081, Go) · **fusion** (8003) · **api** (8000) · **agents** (8001) · **threatintel** (8005) · **realtime** (8086) · **web** (3000) · **connectors** (8088) · **actions** (8002) |
 | `full` | **clickhouse** (8123/9000) · **neo4j** (7474/7687) · **opensearch** (9200) · **ueba** (8007) · **enrichment** (8080, Go) · **kafka-ui** (8090) |
-| `extras` | **honeytokens** (8008) · **purple-team** (8006) |
 | `chatops` | **slack-bot** (8009) · **teams-bot** (8010) |
 | `monitoring` | **prometheus** (9091) · **grafana** (3001) · **alertmanager** (9094) · **tempo** (3200) · **otel-collector** (4317/4318) |
 | `osquery` | **osquery-tls** (8091) |
@@ -325,7 +322,6 @@ step, and there is nothing to remember to run in the right order.
   during startup. It has no `alembic.ini` and never did, so
   `docker compose exec api alembic upgrade head` — which earlier revisions of
   this page told you to run — fails with `No 'script_location' key found`.
-- **ueba**, **honeytokens**, **purple-team** and **osquery-tls** own their
   schemas through alembic. Each container runs
   [`app/_migrate.py`](https://github.com/beenuar/AiSOC/blob/main/services/ueba/app/_migrate.py)
   before its server: it applies the chain, reads the applied revision back,
@@ -352,7 +348,6 @@ docker compose exec postgres psql -U aisoc -d aisoc -c \
 ```
 
 Four rows — `alembic_version_honeytokens`, `alembic_version_osquery_tls`,
-`alembic_version_purple_team`, `alembic_version_ueba` — means all four ran.
 A service whose chain did not reach head does not serve at all: its
 container exits and `docker compose ps` shows it unhealthy rather than
 running.
@@ -426,7 +421,6 @@ permissions / scopes / role assignments and a troubleshooting section.
 | Playbooks | `/playbooks` | SOAR automation builder |
 | UEBA | `/ueba` | User behavior anomaly timeline |
 | Honeytokens | `/honeytokens` | Deceptive token lifecycle |
-| Purple Team | `/purple-team` | ATT&CK coverage · emulation runs · tabletop |
 | Marketplace | `/marketplace` | Plugins, playbooks and detection packs (tier-filtered) |
 | Benchmark | `/benchmark` | Public eval harness — alert reduction + substrate self-consistency gates |
 | Compliance | `/compliance` | SOC 2, ISO 27001, NIST CSF, PCI-DSS, HIPAA, DORA |

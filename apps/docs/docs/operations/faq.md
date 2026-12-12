@@ -34,7 +34,6 @@ Third, **everything is open source under MIT**. Self-host it, fork it, audit the
 
 AiSOC is a "what comes after" — it sits on top of your existing SIEM/EDR/cloud stack and replaces the analyst's workflow, not the data lake.
 
-That said, it carries the building blocks: an OpenSearch + ClickHouse search tier, a Kafka spine, a fusion service, a detection engine, a playbook engine, an entity graph, an audit trail, a UEBA service, honeytokens, and a purple-team feedback loop. If you want to swap your SIEM for it, you can. Most teams start by pointing AiSOC *at* their existing SIEM.
 
 ### Who is AiSOC for?
 

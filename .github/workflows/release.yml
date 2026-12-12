@@ -363,7 +363,6 @@ jobs:
           - ueba
           - slack-bot
           - teams-bot
-          - purple-team
           - osquery-tls
         # `include` entries whose `service` matches an existing combination add
         # their remaining keys to it rather than creating new ones, so each
@@ -446,10 +445,6 @@ jobs:
           # build fallback, so `helm install` could only ever have produced
           # ImagePullBackOff for these three.
             dockerfile: Dockerfile
-          - service: purple-team
-            context: services/purple-team
-            dockerfile: Dockerfile
-            image: ghcr.io/beenuar/aisoc-purple-team
           - service: osquery-tls
             context: services/osquery-tls
             dockerfile: Dockerfile
@@ -572,7 +567,6 @@ jobs:
           - ueba
           - slack-bot
           - teams-bot
-          - purple-team
           - osquery-tls
         include:
           - service: api
@@ -604,8 +598,6 @@ jobs:
             image: ghcr.io/beenuar/aisoc-slack-bot
           - service: teams-bot
             image: ghcr.io/beenuar/aisoc-teams-bot
-          - service: purple-team
-            image: ghcr.io/beenuar/aisoc-purple-team
           - service: osquery-tls
             image: ghcr.io/beenuar/aisoc-osquery-tls
     steps:

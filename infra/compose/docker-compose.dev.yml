@@ -44,19 +44,16 @@ services:
   api:
     environment:
       ENVIRONMENT: development
-      AISOC_DEV_MODE: 1
       AISOC_DEV_AUTH_BYPASS: 1
 
   ingest-worker:
     environment:
       ENV: development
       ENVIRONMENT: development
-      AISOC_DEV_MODE: 1
       AISOC_DEV_AUTH_BYPASS: 1
 
   fusion:
     environment:
-      AISOC_DEV_MODE: 1
       AISOC_DEV_AUTH_BYPASS: 1
 
   # `enrichment` runs only under `--profile full`; the overlay entry is inert
@@ -64,51 +61,40 @@ services:
   # honour the same deliberate dev bypass as the Python services.
   enrichment:
     environment:
-      AISOC_DEV_MODE: 1
       AISOC_DEV_AUTH_BYPASS: 1
 
   agents:
     environment:
-      AISOC_DEV_MODE: 1
       AISOC_DEV_AUTH_BYPASS: 1
 
   actions:
     environment:
-      AISOC_DEV_MODE: 1
       AISOC_DEV_AUTH_BYPASS: 1
 
   connectors:
     environment:
-      AISOC_DEV_MODE: 1
       AISOC_DEV_AUTH_BYPASS: 1
       ENVIRONMENT: development
 
   threatintel:
     environment:
-      AISOC_DEV_MODE: 1
       AISOC_DEV_AUTH_BYPASS: 1
 
   osquery-tls:
     environment:
-      AISOC_DEV_MODE: 1
       AISOC_DEV_AUTH_BYPASS: 1
 
   ueba:
     environment:
-      AISOC_DEV_MODE: 1
       AISOC_DEV_AUTH_BYPASS: 1
 
   honeytokens:
     environment:
-      AISOC_DEV_MODE: 1
       AISOC_DEV_AUTH_BYPASS: 1
 
-  purple-team:
     environment:
-      AISOC_DEV_MODE: 1
       AISOC_DEV_AUTH_BYPASS: 1
 
   slack-bot:
     environment:
-      AISOC_DEV_MODE: 1
       AISOC_DEV_AUTH_BYPASS: 1

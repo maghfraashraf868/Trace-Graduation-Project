@@ -130,7 +130,6 @@ scrape_configs:
     metrics_path: /metrics
 
   # NOTE: agents, actions, enrichment, ueba, honeytokens,
-  # purple-team, connectors, osquery-tls, realtime, slack-bot, and
   # teams-bot do NOT currently expose /metrics. They MUST be wired
   # up before they appear in this file (and the audit script will
   # remind any future contributor who adds the route to also add

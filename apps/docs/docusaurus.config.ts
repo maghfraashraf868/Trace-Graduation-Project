@@ -48,7 +48,6 @@ const config: Config = {
         // a self-hoster's copy of these docs must not carry SEO for a
         // hosted offering. Also excludes competitor product names.
         content:
-          "AiSOC, AI SOC, open source SOC, autonomous SOC, MITRE ATT&CK, Sigma rules, purple team, alert fusion, alert triage automation, detection engineering, detection as code, SOAR, security automation, self-hosted SOC, threat hunting, incident response, OCSF, MCP server, LangGraph, SOC automation",
       },
     },
     // Only tags Docusaurus does not already emit itself. It sets og:image,

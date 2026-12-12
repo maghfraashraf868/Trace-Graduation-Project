@@ -55,7 +55,6 @@ DRL-1.1 summary: you may use, modify, and redistribute Sigma rules provided you 
 |---|---|
 | **Upstream repo** | [redcanaryco/atomic-red-team](https://github.com/redcanaryco/atomic-red-team) |
 | **License** | [MIT](https://github.com/redcanaryco/atomic-red-team/blob/master/LICENSE.txt) |
-| **Note** | Used for fixture generation only — atomics are test payloads, not detection logic. We import them to drive purple-team replay, not as standalone rules. |
 
 ---
 

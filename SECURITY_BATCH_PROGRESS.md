@@ -71,7 +71,6 @@ for the item finds **61** across 21 files, and the extra 34 are not noise:
 
 - template-literal URLs behind a base variable, which the grep pattern cannot
   see: `fetch(\`${API}/api/v1/honeytokens/${id}\`)` on the honeytokens and
-  purple-team pages (9 calls);
 - six calls inside `apps/web/src/lib/api.ts` itself, five of which sent
   `X-Tenant-Id` and no token, which reads like an identity and is not one;
 - sixteen `useSWR` sites whose fetcher is a single-argument function and
@@ -122,7 +121,6 @@ to the `tenant_id` query parameter, and then falls back to the literal string
 
 `docker-compose.yml` sets `AISOC_DEV_MODE: ${AISOC_DEV_MODE:-1}` on fusion,
 agents, osquery-tls, actions, connectors, threatintel, ueba, honeytokens,
-purple-team and slack-bot. The API service has no `AISOC_DEV_MODE` at all; it
 reaches the same bypass through `ENVIRONMENT: ${ENVIRONMENT:-development}` and
 `AUTH_BYPASS_ENVIRONMENTS`.
 

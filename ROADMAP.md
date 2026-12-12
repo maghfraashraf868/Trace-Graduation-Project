@@ -148,7 +148,6 @@ The claim-to-gate matrix stands at **429 rows — 420 GATED / 9 PARTIAL / 0 NO G
 - [x] First-touch alerting via HMAC-SHA256-signed webhooks
 - [x] Honeytoken lifecycle management UI (create, revoke, delete, trigger history)
 
-### Purple-Team / Continuous Validation
 - [x] Atomic Red Team YAML loader and test sync API
 - [x] Caldera adversary emulation REST client integration
 - [x] ATT&CK coverage heatmap by tactic/technique with detection tracking
@@ -764,7 +763,6 @@ publish workflows now build each architecture natively and merge the results
 into a manifest list, and `scripts/check_published_images.py` asks the
 registry whether every image the compose file, the chart and the docs name is
 actually there — 14 findings against `main` before it existed. The Helm chart
-could not have installed at all, and `aisoc-honeytokens`, `aisoc-purple-team`
 and `aisoc-osquery-tls` are published here for the first time.
 
 Also in this release: a recorded 2 min 57 s deployment walkthrough against the

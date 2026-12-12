@@ -79,7 +79,6 @@ type Honeytoken {
   touchCount: Int!
 }
 
-type PurpleTeamExecution {
   id: ID!
   atomicTestId: String!
   technique: String!
@@ -143,8 +142,6 @@ type Query {
   honeytokens(status: TokenStatus): [Honeytoken!]!
   honeytokenEvents(tokenId: ID, limit: Int = 100): [HoneytokenEvent!]!
 
-  # Purple Team
-  purpleTeamExecutions(status: ExecutionStatus): [PurpleTeamExecution!]!
   attackCoverage: AttackCoverage!
 
   # Compliance
@@ -169,9 +166,6 @@ type Mutation {
   createHoneytoken(input: CreateHoneytokenInput!): Honeytoken!
   revokeHoneytoken(id: ID!): Honeytoken!
 
-  # Purple Team
-  runAtomicTest(atomicTestId: String!, targetHost: String): PurpleTeamExecution!
-  cancelExecution(id: ID!): PurpleTeamExecution!
 }
 ```
 

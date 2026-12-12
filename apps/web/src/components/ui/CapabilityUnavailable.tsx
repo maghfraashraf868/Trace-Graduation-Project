@@ -58,7 +58,6 @@ interface CapabilityUnavailableProps {
  * * it names the real cause and the command that fixes it;
  * * it offers **no retry**, because there is nothing to retry into;
  * * it says the screen is not a report of zero — the sentence
- *   `/purple-team` and `/honeytokens` already use, so an analyst does not
  *   read an absent capability as a clean result.
  */
 export function CapabilityUnavailable({

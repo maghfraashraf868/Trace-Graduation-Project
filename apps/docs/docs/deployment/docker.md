@@ -74,7 +74,6 @@ or compose override if you need LAN access.
 | `actions` (SOAR executor) | 8002 | 8085 | |
 | `fusion` (alert fusion + ML) | 8003 | 8003 | |
 | `threatintel` | 8005 | 8005 | |
-| `purple-team` (adversary emulation) | 8006 | 8006 | |
 | `ueba` (user behavior analytics) | 8007 | 8004 | |
 | `honeytokens` (deception platform) | 8008 | 8005 | |
 | `slack-bot` (ChatOps) | 8009 | 8089 | `profiles: [slack]` |
@@ -206,7 +205,6 @@ ghcr.io/beenuar/aisoc-fusion:<version>
 ghcr.io/beenuar/aisoc-threatintel:<version>
 ghcr.io/beenuar/aisoc-ueba:<version>
 ghcr.io/beenuar/aisoc-honeytokens:<version>
-ghcr.io/beenuar/aisoc-purple-team:<version>
 ghcr.io/beenuar/aisoc-connectors:<version>
 ghcr.io/beenuar/aisoc-osquery-tls:<version>
 ghcr.io/beenuar/aisoc-slack-bot:<version>
@@ -319,7 +317,6 @@ because it is the only path all of these agree on:
 
 ```bash
 # api 8000 · agents 8001 · actions 8002 · fusion 8003 · threatintel 8005
-# purple-team 8006 · ueba 8007 · honeytokens 8008 · slack-bot 8009
 # teams-bot 8010 · ingest 8081 · realtime 8086 · connectors 8088
 # osquery-tls 8091
 for port in 8000 8001 8002 8003 8005 8006 8007 8008 8009 8010 8081 8086 8088 8091; do

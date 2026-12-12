@@ -519,19 +519,9 @@ These endpoints back the mobile-first `/responder/*` route group.
 | `GET` | `/honeytokens/stats` | Deployment statistics |
 | `GET` | `/honeytokens/track/{token_id}` | Public tracking endpoint (triggers alert) |
 
-### Purple Team
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/purple-team/atomic-tests` | Atomic Red Team test catalog |
-| `POST` | `/purple-team/executions` | Run an atomic test |
-| `GET/DELETE` | `/purple-team/executions/{id}` | Execution status / cancel |
-| `GET` | `/purple-team/coverage` | ATT&CK coverage heatmap |
-| `GET/POST` | `/purple-team/tabletop` | Tabletop session list / create |
-| `POST` | `/purple-team/tabletop/{id}/steps` | Add step to session |
-| `POST` | `/purple-team/drift/snapshot` | Take an ATT&CK coverage snapshot |
-| `GET` | `/purple-team/drift/snapshots` | List drift snapshots |
-| `GET` | `/purple-team/drift/diff` | Delta between two snapshots (added/dropped techniques) |
 
 ### Governance
 

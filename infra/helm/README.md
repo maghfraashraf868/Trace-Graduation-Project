@@ -33,7 +33,6 @@ Three feature services have their own templates rather than the generic
 deployment because their pod specs differ:
 
 - `honeytokens-deployment.yaml`
-- `purple-team-deployment.yaml`
 - `ueba-deployment.yaml`
 
 ## Data plane assumptions

@@ -15,7 +15,6 @@ prebuilt GHCR images and is ready in under five minutes.
 |------|---------|-------|
 | Node.js | 20 LTS | We test against 20.x |
 | pnpm | 8 | `corepack enable` is fine |
-| Python | 3.11+ | Used by `services/api`, `services/agents`, `services/fusion`, `services/actions`, `services/threatintel`, `services/ueba`, `services/honeytokens`, `services/purple-team` |
 | Go | 1.21+ | Used by `services/ingest`, `services/enrichment`, `packages/plugin-sdk-go`, `packages/sdk-go`, and the first-party Go plugins |
 | Docker | 24+ | Compose v2 is required |
 | Make | optional | A `Makefile` wraps the most common targets |
@@ -56,7 +55,6 @@ pip install -e ".[dev]"
 ```
 
 Repeat for `services/fusion`, `services/actions`, `services/threatintel`,
-`services/ueba`, `services/honeytokens`, and `services/purple-team` as
 needed.
 
 ## 3. Go services and plugins
@@ -149,7 +147,6 @@ pnpm --filter @aisoc/mcp dev
 ```
 
 The other Python services (`fusion`, `actions`, `threatintel`, `ueba`,
-`honeytokens`, `purple-team`) follow the same pattern: activate the
 virtualenv and run `uvicorn app.main:app --reload --port <port>`.
 The canonical port mapping is in
 [`docker-compose.yml`](https://github.com/beenuar/AiSOC/blob/main/docker-compose.yml)

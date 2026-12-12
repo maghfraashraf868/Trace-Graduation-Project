@@ -13,7 +13,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/blog",
     "/about",
     "/contact",
-    "/purple-team",
     "/responder",
     "/mesh",
     "/why-open-source",

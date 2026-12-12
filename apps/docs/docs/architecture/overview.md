@@ -29,7 +29,6 @@ AiSOC/
 │   ├── realtime/         # Node.js · per-channel WebSocket fan-out + VAPID Web Push
 │   ├── ueba/             # Python · User & Entity Behavior Analytics (Welford online baseline)
 │   ├── honeytokens/      # Python · deceptive credential traps (HMAC-signed)
-│   ├── purple-team/      # Python · Atomic Red Team + Caldera + ATT&CK + detection drift snapshots
 │   ├── osquery-tls/      # Python · native osquery TLS server + FIM + pack distribution
 │   ├── osquery-extensions/ # Go · AI threat-intel table + ML anomaly score table + 3 more
 │   ├── slack-bot/        # Python · ChatOps surface (Slack Bolt + HMAC signature verification)
@@ -116,7 +115,6 @@ so this table cannot drift from the compose file without failing CI.
 | `enrichment` | Go | 8082 | 8080 | full | IOC enrichment fan-out (VT, AbuseIPDB, GreyNoise) |
 | `ueba` | Python | 8004 | 8007 | full | User and entity behaviour analytics |
 | `honeytokens` | Python | 8005 | 8008 | extras | Honeytoken lifecycle and webhook alerting |
-| `purple-team` | Python | 8006 | 8006 | extras | Atomic Red Team, Caldera, ATT&CK heatmap, detection drift |
 | `osquery-tls` | Python | 9001 | 8091 | osquery | osquery TLS server — enrol nodes, distribute packs, stream telemetry |
 | `slack-bot` | Python | 8089 | 8009 | chatops | ChatOps approvals and the `/aisoc` slash command |
 | `osquery-extensions` | Go | — | — | — | Custom osquery tables and decorators |

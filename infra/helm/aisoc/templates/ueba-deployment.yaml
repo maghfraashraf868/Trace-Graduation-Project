@@ -1,6 +1,5 @@
 {{- /*
   `ueba.enabled` had no reader. honeytokens-deployment.yaml and
-  purple-team-deployment.yaml each gate on their own flag; this file did not,
   so `--set ueba.enabled=false` rendered the Deployment anyway. On a cluster
   without the UEBA image that is two pods in CreateContainerConfigError for a
   subsystem the operator switched off, and the switch reads as broken rather

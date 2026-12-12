@@ -32,7 +32,6 @@ kafka:
     minInsyncReplicas: 2
     numPartitions: 3
     persistence:
-      enabled: false
     resources:
       requests:
         cpu: 100m
@@ -42,26 +41,17 @@ kafka:
         memory: 1536Mi
 
 ingress:
-  enabled: false
 
 ueba:
-  enabled: false
 honeytokens:
-  enabled: false
-purpleTeam:
-  enabled: false
 postgresql:
-  enabled: false
 redis:
-  enabled: false
 
 services:
   api:
     replicaCount: 1
     hpa:
-      enabled: false
     pdb:
-      enabled: false
     readinessPath: /readyz
     resources:
       requests:
@@ -76,9 +66,7 @@ services:
   ingest:
     replicaCount: 2
     hpa:
-      enabled: false
     pdb:
-      enabled: false
     containerPort: 8080
     service:
       type: NodePort
@@ -104,9 +92,7 @@ services:
   alert-fusion:
     replicaCount: 2
     hpa:
-      enabled: false
     pdb:
-      enabled: false
     containerPort: 8003
     resources:
       requests:

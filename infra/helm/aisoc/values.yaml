@@ -401,8 +401,6 @@ ingress:
         - aisoc.example.com
 
 # ─── Standalone service deployments ───────────────────────────────────────────
-# ueba-deployment.yaml, honeytokens-deployment.yaml and purple-team-deployment.yaml
-# have shipped referencing .Values.ueba / .Values.honeytokens / .Values.purpleTeam,
 # none of which existed here. `helm lint` failed and `helm template` errored on
 # a nil pointer, so the chart could not be rendered at all, let alone installed —
 # which is also why nobody noticed the missing keys.
@@ -474,29 +472,6 @@ mcp:
     limits:
       cpu: 500m
       memory: 512Mi
-
-purpleTeam:
-  enabled: false
-  replicaCount: 1
-  calderaUrl: ""
-  artAtomicsPath: /opt/atomics
-  otelEndpoint: ""
-  image:
-    repository: ghcr.io/beenuar/aisoc-purple-team
-    tag: ""              # defaults to Chart.AppVersion; first release tag was v11.1.0
-    pullPolicy: IfNotPresent
-  autoscaling:
-    enabled: false
-    minReplicas: 1
-    maxReplicas: 3
-    targetCPUUtilizationPercentage: 70
-  resources:
-    requests:
-      cpu: 100m
-      memory: 256Mi
-    limits:
-      cpu: 500m
-      memory: 1Gi
 
 # ─── Kafka ────────────────────────────────────────────────────────────────────
 #
@@ -653,7 +628,6 @@ backup:
 #   1. Apply the migration chain as the owner, with AISOC_APP_DB_PASSWORD set
 #      in the job's environment. That run gives `aisoc_app` its login.
 #   2. Put the runtime DSN in `<release>-secrets` under `database-url`
-#      (and `honeytoken-database-url` / `purple-team-database-url`), pointing
 #      at `aisoc_app`.
 #   3. Put the owner DSN under `database-migration-url`, used by the migration
 #      job and by nothing else.

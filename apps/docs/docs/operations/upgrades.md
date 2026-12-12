@@ -289,7 +289,6 @@ console mid-incident because a migration is behind is worse than the skew.
 `/readyz` answers `ready_degraded` with the detail and the orchestrator keeps
 routing.
 
-If any of those fail, see [Troubleshooting](./troubleshooting). Note what rollback does and does not mean here: `services/api` uses a **forward-only** SQL migration runner (`services/api/app/scripts/run_migrations.py`), not Alembic — there is no `alembic.ini`, no `alembic/` directory, and no downgrade concept. The only services with Alembic are `ueba`, `honeytokens`, `purple-team` and `osquery-tls`. Reverting the **code** to the previous tag is supported; reverting the **schema** is not, so a rollback that needs the old schema means restoring the snapshot taken in step 2 of the pre-upgrade checklist.
 
 ## Rolling back
 
