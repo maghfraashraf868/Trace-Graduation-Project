@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: '%s | AiSOC',
   },
   description:
-    'AiSOC is a free, self-hostable AI-powered Security Operations Center (SOC). Real-time threat detection, alert fusion, purple-team exercises, MITRE ATT&CK-aware autonomous investigation, and detection-as-code — MIT-licensed and community-driven.',
+    'AiSOC is a free, self-hostable AI-powered Security Operations Center (SOC). Real-time threat detection, alert fusion, MITRE ATT&CK-aware autonomous investigation, and detection-as-code — MIT-licensed and community-driven.',
   keywords: [...DISCOVERY_KEYWORDS],
   authors: [{ name: 'AiSOC Community', url: 'https://github.com/beenuar/AiSOC' }],
   creator: 'AiSOC Community',
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'AiSOC — Free, Open-Source AI Security Operations Center',
     description:
-      'Self-hostable AI SOC with real-time threat detection, alert fusion, purple-team drills, MITRE ATT&CK investigation, and detection-as-code. MIT-licensed.',
+      'Self-hostable AI SOC with real-time threat detection, alert fusion, MITRE ATT&CK investigation, and detection-as-code. MIT-licensed.',
     type: 'website',
     siteName: 'AiSOC',
     url: siteUrl,
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'AiSOC — Free Open-Source AI SOC Platform',
     description:
-      'AI-powered SOC: threat detection, alert fusion, purple team, MITRE ATT&CK mapping, detection-as-code, and eval harness in CI. Self-host for free.',
+      'AI-powered SOC: threat detection, alert fusion, MITRE ATT&CK mapping, detection-as-code, and eval harness in CI. Self-host for free.',
     site: '@aisoc_dev',
     creator: '@aisoc_dev',
   },
@@ -122,7 +122,7 @@ const jsonLd = {
         'Autonomous alert triage agent with confidence-scored verdicts',
         'Conversational, multi-turn investigation copilot',
         'MITRE ATT&CK mapping, coverage heatmap, and gap advisor',
-        'Purple team simulation with detection drift tracking',
+        '',
         'Detection-as-code with Sigma rule support and NL authoring',
         'Federated search across Splunk, Sentinel, and Elastic',
         'Hunt-as-code threat hunting engine',

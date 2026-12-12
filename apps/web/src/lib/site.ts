@@ -87,7 +87,6 @@ export const DISCOVERY_KEYWORDS: readonly string[] = [
   "closed-loop detection",
   "autonomous rule tuning",
   // Team concepts
-  "purple team",
   "blue team",
   "red team",
   "SOC analyst",
