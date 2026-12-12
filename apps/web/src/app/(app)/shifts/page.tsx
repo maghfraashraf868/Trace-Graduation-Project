@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import { ShiftsView } from '@/components/shifts/ShiftsView';
 
 export const metadata = { title: 'Shifts' };

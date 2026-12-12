@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import { ExploreView } from '@/components/explore/ExploreView';
 
 export const metadata = {

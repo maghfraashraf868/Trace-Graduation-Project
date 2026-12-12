@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import type { Metadata } from 'next';
 import nextDynamic from 'next/dynamic';
 import { redirect } from 'next/navigation';
@@ -256,7 +257,6 @@ const faqJsonLd = {
 // request (see lib/homeRoute.ts). Without this, Next would statically
 // optimise the route at build time and the compiled answer would win on
 // every pulled image — the exact defect runtime-over-build exists to avoid.
-export const dynamic = 'force-dynamic';
 
 export default function HomePage() {
   if (!homeRouteReport().marketing) {

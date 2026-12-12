@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 /**
  * SOC Insights dashboard (T3.1 — v8.0 parallel team plan).
  *

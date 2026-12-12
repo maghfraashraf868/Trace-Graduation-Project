@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 /**
  * /investigate → /hunt redirect (T3.4).
  *

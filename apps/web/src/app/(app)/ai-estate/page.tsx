@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import { AiChatCompliancePanel } from "@/components/ai-estate/AiChatCompliancePanel";
 import AiEstateView from "@/components/ai-estate/AiEstateView";
 

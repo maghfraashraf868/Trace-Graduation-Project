@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import { DetectionsView } from '@/components/detections/DetectionsView';
 
 export const metadata = {

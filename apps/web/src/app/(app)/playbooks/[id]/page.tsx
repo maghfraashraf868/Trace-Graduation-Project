@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import { PlaybookEditor } from '@/components/playbooks/PlaybookEditor';
 import { ClientOnly } from '@/components/util/ClientOnly';
 import { SkeletonCard } from '@/components/ui/Skeleton';

@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import { PlaybooksView } from '@/components/playbooks/PlaybooksView';
 
 export const metadata = {

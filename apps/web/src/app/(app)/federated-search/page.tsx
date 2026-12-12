@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import { FederatedSearchView } from '@/components/federated/FederatedSearchView';
 
 export const metadata = {
@@ -8,7 +9,6 @@ export const metadata = {
 
 // The view issues tenant-scoped, credential-backed queries. Nothing about it
 // is cacheable across requests.
-export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 export const fetchCache = 'force-no-store';
 

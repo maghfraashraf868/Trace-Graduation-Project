@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import type { ReactNode } from 'react';
 import { velvetFontVariables, VELVET_FONT_PRELOADS } from '@/lib/marketing-fonts';
 import { FontPreloads } from '@/components/fonts/FontPreloads';

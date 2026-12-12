@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -296,9 +296,6 @@ const navSections: NavSection[] = [
         href: '/ai-estate',
         icon: <EyeIcon />,
       },
-      {
-        icon: <ShieldIcon />,
-      },
     ],
   },
   {
@@ -380,7 +377,7 @@ export function Sidebar() {
   // there is one code path rather than two that drift.
   const { branding } = useBranding();
   const logoSrc = useBrandLogo(branding.logo_url);
-  // Was `packageJson.version`, compiled into the bundle, while Settings →
+  // Was `packageJson.version`, compiled into the bundle, while Settings â†’
   // About read a different build-time value. One runtime source now, so the
   // two footers cannot name different releases of the same console.
   const { version: consoleVersion } = useConsoleVersion();
@@ -396,7 +393,7 @@ export function Sidebar() {
     : undefined;
 
   // Users management is admin-only. The nav item is hidden entirely for
-  // viewer/infosec — the server refuses the page's API calls anyway, but
+  // viewer/infosec â€” the server refuses the page's API calls anyway, but
   // showing a door that only opens for someone else is a lie in chrome.
   // Client-side gate is a courtesy; `/api/v1/admin/users` is the real gate.
   const [meRole, setMeRole] = useState<string | null>(null);
@@ -490,7 +487,7 @@ export function Sidebar() {
               {section.items.filter((item) => !item.adminOnly || isAdmin).map((item) => {
                 const active = isActive(item.href);
                 return (
-                  <li key={item.href}>
+                  <li key={`${si}-${item.href ?? item.label}`}>
                     <Link
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
@@ -524,13 +521,13 @@ export function Sidebar() {
       {/* Footer */}
       <div className="p-4 border-t border-surface-border">
         <div className="flex items-center gap-2 text-xs text-fg-subtle">
-          {/* Nothing until the answer arrives, then the answer — including
+          {/* Nothing until the answer arrives, then the answer â€” including
               "unknown". A placeholder here would be a guess rendered in the
               same place a real version goes. */}
           <span className="font-mono">
             {consoleVersion === null ? '' : consoleVersion === 'unknown' ? 'version unknown' : `v${consoleVersion}`}
           </span>
-          <span>·</span>
+          <span>Â·</span>
           <a
             href="https://github.com/beenuar/AiSOC"
             target="_blank"
@@ -545,3 +542,5 @@ export function Sidebar() {
     </>
   );
 }
+
+

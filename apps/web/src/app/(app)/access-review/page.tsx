@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import { AccessReviewView } from '@/components/access-review/AccessReviewView';
 
 export const metadata = {
@@ -8,7 +9,6 @@ export const metadata = {
 
 // Tenant-scoped findings computed from this tenant's own posture and usage.
 // Nothing here is cacheable across requests.
-export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 export const fetchCache = 'force-no-store';
 

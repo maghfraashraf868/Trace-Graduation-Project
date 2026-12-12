@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import { MfaView } from '@/components/settings/MfaView';
 
 export const metadata = {

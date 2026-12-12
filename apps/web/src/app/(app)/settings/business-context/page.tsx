@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 /**
  * /settings/business-context — Track 3, T3.5.
  *

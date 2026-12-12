@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import { RuleEditor } from '@/components/detections/RuleEditor';
 
 export const metadata = {

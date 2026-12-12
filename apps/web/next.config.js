@@ -17,7 +17,7 @@ const path = require('path');
 // value was always present. Empty means absent, and absent renders as
 // "unknown".
 try {
-    .trim();
+  appVersion = fs.readFileSync(path.resolve(__dirname, "../../VERSION"), "utf8").trim();
 } catch {
   console.warn(
     '[next.config.js] Could not read repo-root VERSION file; this build will report its version as unknown',
@@ -147,111 +147,87 @@ const nextConfig = {
   // come before the generic `/api/v1/:path*` catch-all so they hit the
   // right downstream service.
   async rewrites() {
-    return [
-      // Identity provider browser flows (/auth/oidc/*, /auth/saml/*). The
-      // IdP redirects back to a URL the browser can actually reach; the
-      // core API binds to loopback, so the console has to forward these.
+    const apiUrl = process.env.API_INTERNAL_URL || process.env.NEXT_PUBLIC_API_URL || 'http://api:8000';
+    const agentsUrl = process.env.AGENTS_INTERNAL_URL || process.env.NEXT_PUBLIC_AGENTS_URL || 'http://agents:8084';
+    const realtimeUrl = process.env.REALTIME_INTERNAL_URL || process.env.NEXT_PUBLIC_REALTIME_URL || 'http://realtime:4000';
+    const fusionUrl = process.env.FUSION_INTERNAL_URL || process.env.NEXT_PUBLIC_FUSION_URL || '';
+
+    const rules = [
       {
         source: '/auth/:path*',
+        destination: `${apiUrl}/auth/:path*`,
       },
-      // WebSocket / SSE — realtime gateway.
       {
         source: '/ws/:path*',
+        destination: `${realtimeUrl}/ws/:path*`,
       },
       {
         source: '/sse',
+        destination: `${realtimeUrl}/sse`,
       },
-      // Realtime health probe (used by status pages).
       {
         source: '/api/v1/realtime/healthz',
+        destination: `${realtimeUrl}/healthz`,
       },
-      // Agents service owns contextual actions, playbooks, hunt search,
-      // and copilot chat. These must come before the `/api/v1/:path*`
-      // catch-all so they don't get sent to the core API.
-      //
-      // NOTE: `/api/v1/investigations*` is intentionally NOT routed here.
-      // The agents service only exposes the *write* side (POST to start a
-      // browser-facing *read* side — list runs, replay events, explain
-      // step, fetch artifacts, cost aggregates — is owned by the core API
-      // (see services/api/app/api/v1/endpoints/investigations.py, backed
-      // by the persistent ledger in Postgres). Routing those reads to
-      // agents returns 405/404 and breaks the case workspace ledger pane.
-      // We let `/api/v1/investigations*` fall through to the core API
-      // catch-all at the bottom of this list.
       {
         source: '/api/v1/contextual/:path*',
+        destination: `${agentsUrl}/api/v1/contextual/:path*`,
       },
       {
         source: '/api/v1/playbooks/:path*',
+        destination: `${agentsUrl}/api/v1/playbooks/:path*`,
       },
       {
         source: '/api/v1/playbooks',
+        destination: `${agentsUrl}/api/v1/playbooks`,
       },
-      // went to the console's own origin and Next answered 404. Worse, a
-      // published image does nothing: the pages could not be fixed by
-      // configuration at all.
-      {
-      },
-      {
-      },
-      // Hunt search + saved searches (singular /hunt, distinct from /hunts corpus)
       {
         source: '/api/v1/hunt/:path*',
+        destination: `${agentsUrl}/api/v1/hunt/:path*`,
       },
       {
         source: '/api/v1/hunt',
+        destination: `${agentsUrl}/api/v1/hunt`,
       },
-      // Copilot persistent chat conversations
       {
         source: '/api/v1/copilot/:path*',
+        destination: `${agentsUrl}/api/v1/copilot/:path*`,
       },
       {
         source: '/api/v1/copilot',
+        destination: `${agentsUrl}/api/v1/copilot`,
       },
-      // Explain streams are also served by agents.
       {
         source: '/api/v1/explain',
+        destination: `${agentsUrl}/api/v1/explain`,
       },
-      // Hunt corpus management (plural /hunts)
       {
         source: '/api/v1/hunts/:path*',
+        destination: `${agentsUrl}/api/v1/hunts/:path*`,
       },
       {
         source: '/api/v1/hunts',
+        destination: `${agentsUrl}/api/v1/hunts`,
       },
-      // osquery-TLS service: pack catalog, FIM events, distributed queries
       {
         source: '/api/v1/osquery/:path*',
-      },
-      // The enrichment rewrites (`/api/v1/enrichment/lookup` → `/enrich`,
-      // `/api/v1/enrichment/bulk` → `/enrich/bulk`) are gone
-      // (GHSA-qf6m-hgwv-65f9). Nothing in the console called them —
-      // `threatIntelApi.lookup` reads the tenant's own threat-intel store —
-      // but the rewrite made two then-unauthenticated internal routes
-      // same-origin reachable from any browser that could reach the console,
-      // spending the deployment's threat-intel provider quota with no
-      // account. The service authenticates now, but a door nothing uses
-      // stays closed: a future console feature should reach enrichment with
-      // the session bearer token, which the service verifies.
-      // Fusion service exposes the Risk-Based Alerting (entity rollup) queue
-      // and ML scoring endpoints at its own root (no /api/v1 prefix on the
-      // service side). Proxy /api/v1/fusion/:path* → fusion's /:path* so the
-      // browser only ever sees same-origin URLs.
-      //
-      // Without it, /api/v1/fusion/* falls through to the core API, which
-      // now hosts a fusion gateway that returns graceful empty payloads
-      // when no upstream fusion is reachable.
-        ? [
-            {
-              source: '/api/v1/fusion/:path*',
-            },
-          ]
-        : []),
-      // Catch-all for the core API.
-      {
-        source: '/api/v1/:path*',
+        destination: `${apiUrl}/api/v1/osquery/:path*`,
       },
     ];
+
+    if (fusionUrl) {
+      rules.push({
+        source: '/api/v1/fusion/:path*',
+        destination: `${fusionUrl}/:path*`,
+      });
+    }
+
+    rules.push({
+      source: '/api/v1/:path*',
+      destination: `${apiUrl}/api/v1/:path*`,
+    });
+
+    return rules;
   },
 };
 

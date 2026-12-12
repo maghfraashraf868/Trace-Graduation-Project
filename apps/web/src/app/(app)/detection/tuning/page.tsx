@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import RuleTuningView from '@/components/detections/RuleTuningView';
 
 export const metadata = {

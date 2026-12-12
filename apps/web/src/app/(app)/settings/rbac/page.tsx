@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import { RBACView } from '@/components/settings/RBACView';
 
 export const metadata = {

@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import { CaseWorkspace } from '@/components/cases/CaseWorkspace';
 import { ClientOnly } from '@/components/util/ClientOnly';
 import { SkeletonCard } from '@/components/ui/Skeleton';

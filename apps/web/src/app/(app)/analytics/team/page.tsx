@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import { TeamAnalyticsView } from '@/components/analytics/TeamAnalyticsView';
 
 export const metadata = { title: 'Team Analytics' };

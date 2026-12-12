@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import type { Metadata, Viewport } from 'next';
 import { ResponderShell } from '@/components/responder/ResponderShell';
 

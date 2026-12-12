@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import { AlertDetailView } from '@/components/alerts/AlertDetailView';
 import { ClientOnly } from '@/components/util/ClientOnly';
 import { SkeletonCard } from '@/components/ui/Skeleton';

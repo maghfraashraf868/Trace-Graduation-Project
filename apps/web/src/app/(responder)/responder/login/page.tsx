@@ -24,7 +24,6 @@ type Phase = 'idle' | 'pending' | 'success' | 'error';
 
 // Avoid Next 14 static-prerender bailout — this page reads `?next=` from
 // the URL and is only ever reached interactively from a phone.
-export const dynamic = 'force-dynamic';
 
 /**
  * Sanitize ``?next=`` to a same-origin relative path. Protects against

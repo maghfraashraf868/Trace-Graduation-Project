@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import { ExecutiveDigest } from '@/components/reports/ExecutiveDigest';
 
 export const metadata = { title: 'Executive Digest' };

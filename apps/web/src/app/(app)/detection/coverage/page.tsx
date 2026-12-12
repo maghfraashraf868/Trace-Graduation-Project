@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import { CoverageView } from '@/components/detections/CoverageView';
 
 export const metadata = {

@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 // Site-wide nav + footer (ISSUE-006 shell unification, 2026-06-29).

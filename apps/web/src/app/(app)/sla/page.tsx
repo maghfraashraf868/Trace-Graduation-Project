@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import { SLADashboard } from '@/components/sla/SLADashboard';
 
 export const metadata = { title: 'SLA Tracking' };

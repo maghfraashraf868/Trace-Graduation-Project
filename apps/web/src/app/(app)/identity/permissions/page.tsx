@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 /**
  * Effective-permissions UI page (T3.2).
  *

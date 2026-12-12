@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import { EASMView } from '@/components/easm/EASMView';
 
 export const metadata = { title: 'EASM' };

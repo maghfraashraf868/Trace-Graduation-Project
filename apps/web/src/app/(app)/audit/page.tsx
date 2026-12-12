@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import { AuditLogView } from '@/components/audit/AuditLogView';
 
 export const metadata = { title: 'Audit Log' };

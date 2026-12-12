@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import { UsersView } from '@/components/settings/UsersView';
 
 export const metadata = {

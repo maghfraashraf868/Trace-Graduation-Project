@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import { SOC2View } from '@/components/compliance/SOC2View';
 
 export const metadata = { title: 'SOC 2 Compliance' };

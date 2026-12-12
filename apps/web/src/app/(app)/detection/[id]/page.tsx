@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import { RuleEditor } from '@/components/detections/RuleEditor';
 import { ClientOnly } from '@/components/util/ClientOnly';
 import { SkeletonCard } from '@/components/ui/Skeleton';

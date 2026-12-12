@@ -28,7 +28,6 @@ import { isDemoMode } from '@/lib/demoMode';
 
 type Phase = 'idle' | 'pending' | 'success' | 'error';
 
-export const dynamic = 'force-dynamic';
 
 // Supplied by the build, never written here. Next inlines NEXT_PUBLIC_* into
 // the client bundle wherever they are referenced, so a literal in this module

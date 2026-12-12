@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import AttackGraphClient from '@/components/graph/AttackGraphClient';
 
 export const metadata = {

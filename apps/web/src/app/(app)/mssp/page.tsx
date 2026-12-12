@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import MSSPDashboardView from '@/components/mssp/MSSPDashboardView';
 
 export const metadata = { title: 'MSSP Executive Dashboard' };

@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import { Suspense } from 'react';
 import { SettingsView } from '@/components/settings/SettingsView';
 import { SkeletonCard } from '@/components/ui/Skeleton';

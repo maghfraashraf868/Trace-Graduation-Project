@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import { ThreatIntelView } from '@/components/threat-intel/ThreatIntelView';
 
 export const metadata = {

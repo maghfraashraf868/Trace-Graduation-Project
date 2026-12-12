@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import CoverageAdvisorView from '@/components/coverage/CoverageAdvisorView';
 
 export const metadata = { title: 'Coverage Gap Advisor' };

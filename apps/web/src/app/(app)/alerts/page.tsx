@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import { AlertsView } from '@/components/alerts/AlertsView';
 import { readAlertDrilldown } from '@/lib/alertDrilldown';
 

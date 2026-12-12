@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import SiemContentView from '@/components/detections/SiemContentView';
 
 export const metadata = {
