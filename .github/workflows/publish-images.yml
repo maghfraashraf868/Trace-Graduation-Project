@@ -115,7 +115,6 @@ jobs:
           - ueba
           - slack-bot
           - teams-bot
-          - honeytokens
           - purple-team
           - osquery-tls
         # `include` entries whose `service` matches an existing combination add
@@ -207,10 +206,7 @@ jobs:
           # --profile extras up` silently built them from source every time,
           # and `helm install` could only ever have produced ImagePullBackOff.
           # scripts/check_published_images.py is what stops that recurring.
-          - service: honeytokens
-            context: services/honeytokens
             dockerfile: Dockerfile
-            image: ghcr.io/beenuar/aisoc-honeytokens
           - service: purple-team
             context: services/purple-team
             dockerfile: Dockerfile
@@ -345,7 +341,6 @@ jobs:
           - ueba
           - slack-bot
           - teams-bot
-          - honeytokens
           - purple-team
           - osquery-tls
         include:
@@ -378,8 +373,6 @@ jobs:
             image: ghcr.io/beenuar/aisoc-slack-bot
           - service: teams-bot
             image: ghcr.io/beenuar/aisoc-teams-bot
-          - service: honeytokens
-            image: ghcr.io/beenuar/aisoc-honeytokens
           - service: purple-team
             image: ghcr.io/beenuar/aisoc-purple-team
           - service: osquery-tls
@@ -472,7 +465,6 @@ jobs:
           DIGEST: ${{ steps.manifest.outputs.digest }}
         # Hardened against the two ways one signing can observe itself and
         # fail, the second of which reddened the 2026-10-21 main publish on
-        # `api` and `honeytokens`:
         #
         #  * A job rerun after a *later* step failed re-signs a digest that
         #    already carries this repository's valid signature. Verify-first

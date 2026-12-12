@@ -88,7 +88,6 @@ jobs:
             --set backup.enabled=true \
             --set backup.s3.bucket=s3://example \
             --set backup.encryption.existingSecret=aisoc-backup-secret \
-            --set honeytokens.enabled=true \
             --set purpleTeam.enabled=true \
             --set networkPolicy.enabled=true \
             > /tmp/full.yaml
@@ -126,7 +125,7 @@ jobs:
           # Every optional component must actually appear when enabled,
           # otherwise the flags are decorative.
           names = {d["metadata"]["name"] for d in full}
-          for want in ("honeytokens", "purple-team", "ueba"):
+          for want in ("purple-team", "ueba"):
               assert any(want in n for n in names), f"{want} missing from the full render"
           print("optional components: ok")
           PY

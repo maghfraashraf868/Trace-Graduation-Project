@@ -301,7 +301,6 @@ updates:
       # cannot finish the job on its own, which is why its PRs recur and sit.
       # The range is declared in ten places: three monitored pyproject.toml
       # files (api, actions, agents), three that no ecosystem entry watches
-      # (honeytokens, purple-team, ueba) and four `pip install` lines in
       # .github/workflows (check-openapi, cross-tenant-rbac, integration,
       # isolation). `scripts/check_dependency_pins.py` requires all ten to
       # agree, Dependabot opens one PR per *directory*, and `groups` only

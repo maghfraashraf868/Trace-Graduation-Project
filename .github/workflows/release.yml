@@ -363,7 +363,6 @@ jobs:
           - ueba
           - slack-bot
           - teams-bot
-          - honeytokens
           - purple-team
           - osquery-tls
         # `include` entries whose `service` matches an existing combination add
@@ -446,10 +445,7 @@ jobs:
           # written, and published by nothing until now. The chart has no
           # build fallback, so `helm install` could only ever have produced
           # ImagePullBackOff for these three.
-          - service: honeytokens
-            context: services/honeytokens
             dockerfile: Dockerfile
-            image: ghcr.io/beenuar/aisoc-honeytokens
           - service: purple-team
             context: services/purple-team
             dockerfile: Dockerfile
@@ -576,7 +572,6 @@ jobs:
           - ueba
           - slack-bot
           - teams-bot
-          - honeytokens
           - purple-team
           - osquery-tls
         include:
@@ -609,8 +604,6 @@ jobs:
             image: ghcr.io/beenuar/aisoc-slack-bot
           - service: teams-bot
             image: ghcr.io/beenuar/aisoc-teams-bot
-          - service: honeytokens
-            image: ghcr.io/beenuar/aisoc-honeytokens
           - service: purple-team
             image: ghcr.io/beenuar/aisoc-purple-team
           - service: osquery-tls

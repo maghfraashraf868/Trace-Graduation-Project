@@ -42,7 +42,7 @@ jobs:
           MEDIA="application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.list.v2+json, application/vnd.oci.image.manifest.v1+json, application/vnd.docker.distribution.manifest.v2+json"
           # The same first-party, non-demo list release.yml publishes. The
           # demo console is deliberately absent: it never carries a channel.
-          IMAGES="aisoc-core-api aisoc-agents aisoc-realtime aisoc-web aisoc-ingest aisoc-enrichment aisoc-fusion aisoc-actions aisoc-connectors aisoc-threatintel aisoc-ueba aisoc-slack-bot aisoc-teams-bot aisoc-honeytokens aisoc-purple-team aisoc-osquery-tls"
+          IMAGES="aisoc-core-api aisoc-agents aisoc-realtime aisoc-web aisoc-ingest aisoc-enrichment aisoc-fusion aisoc-actions aisoc-connectors aisoc-threatintel aisoc-ueba aisoc-slack-bot aisoc-teams-bot aisoc-purple-team aisoc-osquery-tls"
 
           # image tag -> "digest version-label", via manifest + config blob.
           describe() {

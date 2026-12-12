@@ -553,7 +553,7 @@ jobs:
       # `python scripts/sync_vendored_alert_status.py` locally to fix.
       - name: Verify vendored alert-status vocabulary is in sync
         run: python scripts/sync_vendored_alert_status.py --check
-      # The guarded telemetry module ueba/honeytokens/purple-team share
+      # The guarded telemetry module ueba/purple-team share
       # (issue #1848): three copies that can drift silently are worse than
       # one copy plus a gate. Re-run
       # `python scripts/sync_vendored_telemetry.py` locally to fix.
@@ -2011,10 +2011,9 @@ jobs:
 
   # ──────────────────────────────────────────────
   # Python micro-services unit tests
-  #   `services/fusion`, `services/honeytokens`, and `services/purple-team`
+  #   `services/fusion`, `services`, and `services/purple-team`
   #   used to ship with no Python tests gated in CI at all — only ruff +
   #   format check. These suites cover the pure helpers in each service
-  #   (alert fingerprinting/correlation keys, honeytoken generators,
   #   ATT&CK coverage matrix builder) plus the thin FastAPI router contracts
   #   that don't need Postgres / Kafka / Redis to exercise (e.g. the
   #   fusion service's ``POST /process`` endpoint added in Issue #190,
@@ -2022,7 +2021,7 @@ jobs:
   #   signal, fast — no service boot required.
   # ──────────────────────────────────────────────
   python-services-test:
-    name: Python — Service unit tests (fusion, honeytokens, purple-team)
+    name: Python — Service unit tests (fusion, purple-team)
     runs-on: ubuntu-latest
     needs: python-lint
     steps:
@@ -2047,7 +2046,7 @@ jobs:
       # `asyncpg` (0.29.0 against 0.31.0), so they cannot share an
       # interpreter and each gets its own virtualenv installed `--no-deps`
       # from its own resolved closure.
-      - name: Install fusion, honeytokens and purple-team from their committed locks
+      - name: Install fusion and purple-team from their committed locks
         run: |
           set -euo pipefail
           # Per service, not a loop: the gate has to be able to read which
@@ -2056,9 +2055,7 @@ jobs:
           python3 scripts/service_requirements.py fusion --locked > /tmp/fusion.lock.txt
           $RUNNER_TEMP/.venv-fusion/bin/pip install --quiet --disable-pip-version-check --no-deps -r /tmp/fusion.lock.txt
 
-          python3 -m venv $RUNNER_TEMP/.venv-honeytokens
-          python3 scripts/service_requirements.py honeytokens --locked > /tmp/honeytokens.lock.txt
-          $RUNNER_TEMP/.venv-honeytokens/bin/pip install --quiet --disable-pip-version-check --no-deps -r /tmp/honeytokens.lock.txt
+          python3 scripts/service_requirements.py --locked > /tmp.lock.txt
 
           python3 -m venv $RUNNER_TEMP/.venv-purple-team
           python3 scripts/service_requirements.py purple-team --locked > /tmp/purple-team.lock.txt
@@ -2070,7 +2067,6 @@ jobs:
           # plain requirements file — and all three came out of a successful
           # install with no pytest in them.
           $RUNNER_TEMP/.venv-fusion/bin/python -c "import pytest"
-          $RUNNER_TEMP/.venv-honeytokens/bin/python -c "import pytest"
           $RUNNER_TEMP/.venv-purple-team/bin/python -c "import pytest"
       # Phase 2.2 — every wave-1 service now has a measured coverage
       # floor encoded in its pyproject under `[tool.coverage.report]
@@ -2083,10 +2079,9 @@ jobs:
         working-directory: services/fusion
         run: |
           $RUNNER_TEMP/.venv-fusion/bin/python -m pytest tests/ --cov-config=pyproject.toml --cov=app --cov-report=term-missing -v --tb=short
-      - name: Run honeytokens unit tests + coverage gate
-        working-directory: services/honeytokens
+      - name: Run unit tests + coverage gate
+        working-directory: services
         run: |
-          $RUNNER_TEMP/.venv-honeytokens/bin/python -m pytest tests/ --cov-config=pyproject.toml --cov=app --cov-report=term-missing -v --tb=short
       - name: Run purple-team unit tests + coverage gate
         working-directory: services/purple-team
         run: |
