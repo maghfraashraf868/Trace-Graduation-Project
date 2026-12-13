@@ -6,7 +6,6 @@ Each executor falls back to simulation mode when vendor credentials are absent f
 ActionRequest.parameters — no credentials = safe, observable simulation.
 """
 
-from app.executors.chatops import ChatOpsVerifyExecutor
 from app.executors.endpoint import (
     CaptureForensicsExecutor,
     IsolateHostExecutor,

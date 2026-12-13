@@ -42,7 +42,6 @@ import structlog
 
 from app.executors import siem
 from app.executors.base import BaseExecutor
-from app.executors.chatops import ChatOpsVerifyExecutor
 from app.executors.endpoint import (
     CaptureForensicsExecutor,
     IsolateHostExecutor,

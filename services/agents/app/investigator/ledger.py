@@ -34,7 +34,6 @@ import asyncpg
 import structlog
 
 from app.closure.authorization import authorize_auto_closure
-from app.investigator.chatops_notify import notify_chatops
 
 logger = structlog.get_logger()
 
@@ -956,7 +955,6 @@ async def raise_approval(
             )
         # Outside the connection block: the approval is durable now, and
         # Slack being slow must not hold a database connection open.
-        await notify_chatops(approval_id, title=title, summary=summary, risk_level=risk_level, action=action)
         # The id is returned whether the insert landed or the conflict
         # clause fired: either way this is the approval that governs this
         # action, and a replay must point at the one already queued.
