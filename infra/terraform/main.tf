@@ -163,26 +163,18 @@ module "kafka" {
   allowed_security_groups = [module.eks.node_security_group_id]
 }
 
-module "osquery_tls" {
-  source = "./modules/osquery-tls"
 
   namespace        = "aisoc"
   create_namespace = false
 
-  image_repository = "ghcr.io/aisoc-community/osquery-tls"
-  image_tag        = var.osquery_tls_image_tag
 
-  replicas = var.osquery_tls_replicas
 
-  enroll_secret = var.osquery_tls_enroll_secret
   # The runtime role, not the RDS master user. See random_password.db_app above.
   database_url    = "postgresql+asyncpg://${var.db_app_username}:${random_password.db_app.result}@${module.rds.endpoint}/aisoc"
   ingest_base_url = "http://aisoc-ingest.aisoc.svc.cluster.local:8080"
 
   autoscaling = {
     enabled                = true
-    min_replicas           = var.osquery_tls_replicas
-    max_replicas           = var.osquery_tls_replicas * 5
     target_cpu_utilization = 70
   }
 }
@@ -236,7 +228,4 @@ output "database_migration_url" {
   sensitive   = true
 }
 
-output "osquery_tls_internal_url" {
-  description = "In-cluster URL for the osquery-tls TLS endpoint"
-  value       = module.osquery_tls.internal_url
 }

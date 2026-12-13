@@ -452,7 +452,6 @@ services:
       # Both are empty by default: an unset URL means that channel reports
       # `skipped` with the setting that would turn it on, which is the
       # difference between "we chose not to" and "it broke".
-      AISOC_SLACK_BOT_URL: ${AISOC_SLACK_BOT_URL:-}
       AISOC_TEAMS_BOT_URL: ${AISOC_TEAMS_BOT_URL:-}
       AISOC_INTERNAL_TOKEN: ${AISOC_INTERNAL_TOKEN:-}
       # The one-click approval email. No relay means the email channel
@@ -852,7 +851,6 @@ services:
       # no ChatOps notification; the approval is still durable and visible in
       # the console and the responder app. slack-bot is a `chatops`-profile
       # service, so this only resolves when that profile is up.
-      AISOC_SLACK_BOT_URL: ${AISOC_SLACK_BOT_URL:-}
       AISOC_INTERNAL_TOKEN: ${AISOC_INTERNAL_TOKEN:-}
       # Bearer for realtime's /internal/* fan-out. `app/playbook/engine.py`
       # reads it to publish step progress; unset, realtime refuses the call
@@ -1482,155 +1480,6 @@ services:
       - aisoc
     restart: unless-stopped
 
-  honeytokens:
-    # Opt in with `--profile extras`, and deliberately so. The note that used
-    # to sit here justified the profile with "image isn't published to GHCR
-    # yet" and then contradicted itself three lines later; the image is
-    # published, multi-arch (linux/amd64 and linux/arm64) at `latest` and at
-    # every version tag, so `--profile extras` pulls like every other service
-    # rather than spending ten minutes building one.
-    #
-    # GHSA-9q6p-m345-h3hj (F57) named this profile alongside an alerting
-    # defect. The alerting half is fixed and is where the security content
-    # was: a trip now defaults into the ingest spine and becomes an alert
-    # with no configuration at all (app/services/delivery.py), so an operator
-    # who turns this on gets the signal. What remains is a placement
-    # decision, taken on the grounds the ADR-0006 / ADR-0007 series uses:
-    #
-    #   * It is a leaf. Nothing `depends_on` it and no other service calls
-    #     it, unlike `connectors` and `actions`, which ADR-0007 moved into
-    #     CORE because the agent's tool surface could not reach them there.
-    #   * Nothing seeds a token, in this file or in the service, so on a
-    #     fresh CORE install it would be a capability pointed at nothing —
-    #     the failure ADR-0007 set out to avoid — until an operator plants
-    #     one, by which point they are configuring deliberately anyway.
-    #   * It is not hidden. `/honeytokens` renders the CapabilityUnavailable
-    #     panel naming this profile and the command, so an analyst reads an
-    #     absent capability rather than a clean zero.
-    #   * infra/helm ships the same posture (`honeytokens.enabled: false`),
-    #     so both deployment paths agree on the default.
-    #
-    # Cost is deliberately not the argument: the image is 86 MB on disk,
-    # which would no more move the 8 GB CORE figure than the 124.8 MiB
-    # ADR-0007 measured did. Moving it in would change all three published
-    # counts — core 16 to 17, full 22 to 23 and prod:full 21 to 22, because
-    # `extras` sits outside `full` as well — and every figure registered in
-    # scripts/check_profile_service_counts.py.
-    profiles: ["extras"]
-    build:
-      context: ./services/honeytokens
-      dockerfile: Dockerfile
-    image: ghcr.io/beenuar/aisoc-honeytokens:${AISOC_VERSION:-latest}
-    pull_policy: ${AISOC_PULL_POLICY:-missing}
-    container_name: aisoc-honeytokens
-    depends_on:
-      postgres:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
-      kafka:
-        condition: service_healthy
-    ports:
-      - "${AISOC_BIND_ADDR:-127.0.0.1}:8008:8005"
-    environment:
-      # Tracing is quiet by default (issue #1848): the exporter used to point
-      # at localhost:4317 — this container itself — so the batch processor
-      # retried a refused connection every few seconds. Set
-      # Two roles, the same split the api service uses. This service manages
-      # its own schema through alembic, so it needs the owner to apply DDL and
-      # must not serve requests as it. The marker on the second line below is
-      # what tells scripts/check_runtime_db_role.py the owner is deliberate.
-      DATABASE_URL: postgresql+asyncpg://aisoc_app:${AISOC_APP_DB_PASSWORD:-aisoc_app_dev_secret}@postgres:5432/aisoc
-      # aisoc-db-role: owner — alembic applies this service's chain; the runtime role holds no DDL
-      DATABASE_MIGRATION_URL: postgresql+asyncpg://aisoc:${POSTGRES_PASSWORD:-aisoc_dev_secret}@postgres:5432/aisoc
-      # Read by the postgres init hook on a fresh volume and by the api
-      # migration runner otherwise. Passed here too so this service's own
-      # DATABASE_URL and the role's actual credential come from one value.
-      AISOC_APP_DB_PASSWORD: ${AISOC_APP_DB_PASSWORD:-aisoc_app_dev_secret}
-      REDIS_URL: redis://:${REDIS_PASSWORD:-redis_dev_secret}@redis:6379/9
-      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
-      CORE_API_URL: http://api:8000
-      AISOC_SERVICE_TOKEN: ${AISOC_SERVICE_TOKEN:-}
-      AISOC_DEV_MODE: ${AISOC_DEV_MODE:-0}
-      # What this deployment published, so the service can refuse the
-      # anonymous auth shim on an address someone else can reach. It
-      # binds 0.0.0.0 inside the container and cannot tell otherwise.
-      AISOC_PUBLISHED_BIND_ADDRS: ${AISOC_CONSOLE_BIND_ADDR:-${AISOC_BIND_ADDR:-127.0.0.1}},${AISOC_BIND_ADDR:-127.0.0.1}
-    # A detached consumer used to read as `running`. /readyz answers 503 when
-    # the subscription is gone or the schema is not at head, so `docker compose
-    # ps` and `make _wait` now see the difference.
-    healthcheck:
-      test:
-        - CMD-SHELL
-        - "python -c \"import urllib.request,sys; r=urllib.request.urlopen('http://127.0.0.1:8005/readyz',timeout=2); sys.exit(0 if r.status==200 else 1)\" || exit 1"
-      interval: 10s
-      timeout: 5s
-      retries: 20
-      start_period: 90s
-    networks:
-      - aisoc
-    restart: unless-stopped
-
-  purple-team:
-    # Gated behind the `extras` profile: image isn't published to GHCR yet, so
-    # `aisoc serve` skips it by default. Opt in with `--profile extras`.
-    # `pull_policy: build` used to be the only thing that worked here,
-    # because the image this names had never been published; it is in the
-    # publish matrix now, so `--profile extras` pulls like every other
-    # service instead of spending ten minutes building one.
-    profiles: ["extras"]
-    build:
-      context: ./services/purple-team
-      dockerfile: Dockerfile
-    image: ghcr.io/beenuar/aisoc-purple-team:${AISOC_VERSION:-latest}
-    pull_policy: ${AISOC_PULL_POLICY:-missing}
-    container_name: aisoc-purple-team
-    depends_on:
-      postgres:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
-    ports:
-      - "${AISOC_BIND_ADDR:-127.0.0.1}:8006:8006"
-    environment:
-      # Tracing is quiet by default (issue #1848): the exporter used to point
-      # at localhost:4317 — this container itself — so the batch processor
-      # retried a refused connection every few seconds. Set
-      # Two roles, the same split the api service uses. This service manages
-      # its own schema through alembic, so it needs the owner to apply DDL and
-      # must not serve requests as it. The marker on the second line below is
-      # what tells scripts/check_runtime_db_role.py the owner is deliberate.
-      DATABASE_URL: postgresql+asyncpg://aisoc_app:${AISOC_APP_DB_PASSWORD:-aisoc_app_dev_secret}@postgres:5432/aisoc
-      # aisoc-db-role: owner — alembic applies this service's chain; the runtime role holds no DDL
-      DATABASE_MIGRATION_URL: postgresql+asyncpg://aisoc:${POSTGRES_PASSWORD:-aisoc_dev_secret}@postgres:5432/aisoc
-      # Read by the postgres init hook on a fresh volume and by the api
-      # migration runner otherwise. Passed here too so this service's own
-      # DATABASE_URL and the role's actual credential come from one value.
-      AISOC_APP_DB_PASSWORD: ${AISOC_APP_DB_PASSWORD:-aisoc_app_dev_secret}
-      REDIS_URL: redis://:${REDIS_PASSWORD:-redis_dev_secret}@redis:6379/10
-      CORE_API_URL: http://api:8000
-      ATTCK_DATA_PATH: /app/data/enterprise-attack.json
-      AISOC_SERVICE_TOKEN: ${AISOC_SERVICE_TOKEN:-}
-      AISOC_DEV_MODE: ${AISOC_DEV_MODE:-0}
-      # What this deployment published, so the service can refuse the
-      # anonymous auth shim on an address someone else can reach. It
-      # binds 0.0.0.0 inside the container and cannot tell otherwise.
-      AISOC_PUBLISHED_BIND_ADDRS: ${AISOC_CONSOLE_BIND_ADDR:-${AISOC_BIND_ADDR:-127.0.0.1}},${AISOC_BIND_ADDR:-127.0.0.1}
-    # A detached consumer used to read as `running`. /readyz answers 503 when
-    # the subscription is gone or the schema is not at head, so `docker compose
-    # ps` and `make _wait` now see the difference.
-    healthcheck:
-      test:
-        - CMD-SHELL
-        - "python -c \"import urllib.request,sys; r=urllib.request.urlopen('http://127.0.0.1:8006/readyz',timeout=2); sys.exit(0 if r.status==200 else 1)\" || exit 1"
-      interval: 10s
-      timeout: 5s
-      retries: 20
-      start_period: 90s
-    networks:
-      - aisoc
-    restart: unless-stopped
-
   realtime:
     build:
       context: ./services/realtime
@@ -1660,55 +1509,6 @@ services:
       - aisoc
     restart: unless-stopped
 
-  # ChatOps adapter. Holds no state — forwards `/aisoc …` slash commands and
-  # approval-card button clicks to services/api and services/actions. Runs
-  # under the `chatops` profile so a default `docker compose up` doesn't fail
-  # when the operator has not yet provisioned a Slack app or service tokens.
-  slack-bot:
-    build:
-      context: ./services/slack-bot
-      dockerfile: Dockerfile
-    image: ghcr.io/beenuar/aisoc-slack-bot:${AISOC_VERSION:-latest}
-    pull_policy: ${AISOC_PULL_POLICY:-missing}
-    container_name: aisoc-slack-bot
-    depends_on:
-      - api
-      - actions
-    ports:
-      - "${AISOC_BIND_ADDR:-127.0.0.1}:8009:8089"
-    profiles:
-      - chatops
-    environment:
-      SLACK_BOT_TOKEN: ${SLACK_BOT_TOKEN:-}
-      SLACK_SIGNING_SECRET: ${SLACK_SIGNING_SECRET:-}
-      AISOC_API_BASE_URL: http://api:8000
-      AISOC_ACTIONS_BASE_URL: http://actions:8085
-      AISOC_API_SERVICE_TOKEN: ${AISOC_SLACK_API_TOKEN:-}
-      AISOC_ACTIONS_SERVICE_TOKEN: ${AISOC_SLACK_ACTIONS_TOKEN:-}
-      AISOC_DEFAULT_TENANT_ID: ${AISOC_DEFAULT_TENANT_ID:-00000000-0000-0000-0000-000000000000}
-      AISOC_WEB_BASE_URL: ${AISOC_WEB_BASE_URL:-http://localhost:3000}
-      AISOC_SLACK_BOT_PORT: 8089
-      AISOC_HTTP_TIMEOUT_SECONDS: 10
-      # Proactive approval cards. Empty channel disables posting, which is
-      # the right default: a bot that posts into a channel nobody chose is
-      # worse than one that posts nowhere.
-      SLACK_APPROVALS_CHANNEL: ${SLACK_APPROVALS_CHANNEL:-}
-      # Shared with the agents service, which calls /internal/approval-card.
-      AISOC_INTERNAL_TOKEN: ${AISOC_INTERNAL_TOKEN:-}
-      AISOC_DEV_MODE: ${AISOC_DEV_MODE:-0}
-      # What this deployment published, so the service can refuse the
-      # anonymous auth shim on an address someone else can reach. It
-      # binds 0.0.0.0 inside the container and cannot tell otherwise.
-      AISOC_PUBLISHED_BIND_ADDRS: ${AISOC_CONSOLE_BIND_ADDR:-${AISOC_BIND_ADDR:-127.0.0.1}},${AISOC_BIND_ADDR:-127.0.0.1}
-    networks:
-      - aisoc
-    restart: unless-stopped
-
-  # Depth 5.2. The Teams bot held the Adaptive Card builder and the signed
-  # callback handler and was in no compose file, so nothing could post a
-  # card and nothing could receive a decision. Same `chatops` profile as
-  # slack-bot: a default `docker compose up` must not fail because an
-  # operator has not provisioned a Teams channel.
   teams-bot:
     build:
       context: ./services/teams-bot
