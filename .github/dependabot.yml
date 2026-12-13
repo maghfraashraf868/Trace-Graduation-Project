@@ -8,26 +8,6 @@ updates:
       interval: weekly
       day: monday
       time: "06:00"
-    # `pnpm-workspace.yaml` excludes `apps/mobile` with a `!apps/mobile`
-    # negation, and pnpm honours it: the root `pnpm-lock.yaml` has no
-    # `apps/mobile` importer. Dependabot's manifest scan does not honour it.
-    # It expands `apps/*`, finds `apps/mobile/package.json`, and proposes
-    # updates for it from *this* entry — where none of the Expo holds written
-    # into the `/apps/mobile` entry below apply, because that entry never sees
-    # the dependency.
-    #
-    # That produced `expo-constants 18.0.14 -> 57.0.19`: the Expo SDK 57
-    # release-train version of a package this repository pins to SDK 54, which
-    # `pnpm install` resolves with `expo-router 6.0.24 unmet peer
-    # expo-constants@^18.0.13`. It arrived with no lockfile change at all,
-    # because from this entry's point of view the lockfile is the root one and
-    # the root one does not contain the package.
-    #
-    # `exclude-paths` is version-updates-only, so the `/apps/mobile` entry
-    # keeps sole ownership of that directory and its security alerts are
-    # unaffected.
-    exclude-paths:
-      - "apps/mobile/**"
     groups:
       next-ecosystem:
         patterns: ["next", "react", "react-dom", "@types/react*"]
@@ -133,77 +113,6 @@ updates:
       - dependency-name: "vitest"
         update-types: ["version-update:semver-major"]
       - dependency-name: "@vitest/*"
-        update-types: ["version-update:semver-major"]
-
-  # ── apps/mobile ──────────────────────────────────────────────
-  #
-  # Its own install root, deliberately outside the pnpm workspace: React
-  # Native needs Metro rather than Turbopack and brings an Expo dependency
-  # tree that would add several hundred megabytes to every other TypeScript
-  # CI job. That also means the `/` entry above does not cover it — and
-  # Dependabot *alerts* scan every manifest regardless of this file, so
-  # alerts appeared here that no update job could ever act on.
-  #
-  # Adding this entry made the directory visible to update jobs. It did not,
-  # and cannot, make every advisory here actionable, and the difference is
-  # worth writing down because the next person will read a red
-  # `Dependabot Updates` run and look for a mistake in this file.
-  #
-  # A security update for a *transitive* npm dependency can only propose a
-  # version the parent's own range permits. Two `image-size` advisories
-  # (GHSA-5p2g-fcmc-qvqq, GHSA-w3rx-r6r6-pgpr) are fixed in 2.0.3, and every
-  # `metro` release that depends on `image-size` declares `^1.0.2` — so the
-  # highest version Dependabot could install was 1.2.1 and it recorded
-  # `security_update_not_possible`, which surfaces as a *failed job* rather
-  # than as a pull request. Raising the parent was not a route either: the
-  # only `@expo/metro` that drops `image-size` ships with Expo SDK 55, and
-  # `expo` is pinned to 54 here.
-  #
-  # The fix for that class is a pnpm override in `apps/mobile/package.json`,
-  # which is a resolution decision this file has no way to express.
-  # `scripts/check_toolchain_pins.py` now compares the override sets and the
-  # resolved versions of every install root against each other, so an
-  # override applied in the workspace and not here fails CI instead of
-  # sitting as an open alert nobody can action.
-  - package-ecosystem: npm
-    directory: /apps/mobile
-    schedule:
-      interval: weekly
-      day: monday
-      time: "06:00"
-    # Deliberately low. The first run against this directory opened fourteen
-    # PRs at once and starved CI of runners for everything else.
-    open-pull-requests-limit: 2
-    labels: ["dependencies", "javascript", "mobile"]
-    ignore:
-      # Expo SDK packages do not version independently — they move together
-      # with the SDK release, and their standalone version line is unrelated
-      # to it. Dependabot reads `expo-linking@8.0.12 -> 57.0.10` as a major
-      # bump; it is actually a different numbering scheme, and taking it
-      # produces a package set no Expo SDK ever shipped. These move when
-      # `expo` itself moves, via `npx expo install --fix`.
-      - dependency-name: "expo-*"
-      - dependency-name: "expo"
-      - dependency-name: "react-native"
-      - dependency-name: "react"
-      - dependency-name: "react-dom"
-      # These two are Expo-table-managed exactly like `expo-*` — they move
-      # with the SDK via `npx expo install --fix`, and `mobile.yml`'s compat
-      # gate greps `expo install --check` for precisely these two names and
-      # fails the build on any off-table version. A proposed
-      # `react-native-screens ~4.16 -> ~4.30` was folded in by hand (#1426)
-      # and reddened the iOS link and the Android gate on `main` for a day —
-      # the hold belongs here, where the proposal originates.
-      - dependency-name: "react-native-screens"
-      - dependency-name: "react-native-safe-area-context"
-      # Hold `typescript` on v6, for the same measured reason as the `/` and
-      # `/services/realtime` entries above. This directory's CI gate is
-      # `tsc --noEmit`, so a TypeScript 7 pull request reds it exactly the way
-      # it reds `apps/web` — and it was the only Node install root running
-      # `tsc` without the hold, which is the same shape as the `image-size`
-      # finding: a decision taken for the workspace that never reached the
-      # root installing separately.
-      - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
 
   # ── services/realtime ────────────────────────────────────────
