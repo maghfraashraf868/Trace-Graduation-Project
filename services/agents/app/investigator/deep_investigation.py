@@ -41,7 +41,6 @@ from app.investigator.strategies import Strategy, select_strategy
 from app.llm.factory import make_chat_model
 from app.llm.prompt_registry import prompt_text
 from app.llm.tool_loop import run_with_tools
-from app.mcp.tools import build_mcp_toolset
 from app.prompting.envelope import system_rule
 from app.prompting.tool_results import unverified_tool_claims
 from app.security import vaid_plugin
@@ -124,8 +123,6 @@ class DeepInvestigationResult:
     #: Recorded on the result as well as in the ledger so an operator reading
     #: one investigation can see that a tool they configured was not offered,
     #: without going to the ledger to find out.
-    mcp_tools: list[str] = field(default_factory=list)
-    mcp_refusals: list[str] = field(default_factory=list)
     #: The tenant skill that supplied this run's plan, if one matched, and the
     #: version of it. Recorded on the result rather than derivable from
     #: ``strategy_id`` alone, because the id names which skill and a verdict
@@ -164,8 +161,6 @@ class DeepInvestigationResult:
             "customer_tools": self.customer_tools,
             "coverage_notes": self.coverage_notes,
             "ledger_rows": self.ledger_rows,
-            "mcp_tools": self.mcp_tools,
-            "mcp_refusals": self.mcp_refusals,
             "tenant_skill": self.tenant_skill,
             "error": self.error,
         }
@@ -515,26 +510,6 @@ async def run_deep_investigation(
         else:
             identity = issue_identity("investigation", run_id=run_id)
 
-        mcp = await build_mcp_toolset(tenant_id, run_id=getattr(state, "run_id", None))
-        if mcp.tools:
-            for tool in mcp.tools:
-                registry.register(tool)
-            # `build_mcp_toolset` has already classified each tool and
-            # refused the destructive ones (`app/mcp/policy.py`), so these
-            # names arrive approved. Extending the scope with them is one
-            # control handing its verdict to the other; the alternative —
-            # a static table naming a tenant's MCP tools — cannot exist,
-            # because they are discovered at run time.
-            #
-            # `with_granted_tools` is duck-typed across `AgentIdentity` and
-            # `VaidBackedIdentity` (see `vaid_plugin.py`'s module docstring on
-            # why a grant re-mints rather than mutates): when the plugin is
-            # enabled this line is also the re-mint on scope narrowing #1739's
-            # follow-up asked for, with no branch of its own needed here.
-            identity = identity.with_granted_tools({t.name for t in mcp.tools})
-            system = f"{system}\n\n{system_rule(mcp.nonce)}"
-            result.mcp_tools = [t.name for t in mcp.tools]
-        result.mcp_refusals = [f"{name}: {classification}" for name, classification, _ in mcp.refusals]
 
         loop = await asyncio.wait_for(
             run_with_tools(
