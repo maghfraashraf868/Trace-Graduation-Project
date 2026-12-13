@@ -106,7 +106,7 @@ ENV NEXT_PUBLIC_DEMO_AUTOLOGIN_PASSWORD=${NEXT_PUBLIC_DEMO_AUTOLOGIN_PASSWORD}
 # users are served could be built from a dependency set no CI job had ever
 # installed. If this now fails, the lockfile is stale — run `pnpm install` and
 # commit the result rather than relaxing the flag.
-RUN pnpm install --frozen-lockfile
+RUN --mount=type=cache,id=pnpm-store,target=/root/.local/share/pnpm/store,sharing=locked pnpm install --frozen-lockfile --network-concurrency=1 --fetch-retries=10 --fetch-timeout=300000
 
 # Build workspace packages then the Next.js app. @aisoc/report-card must be
 # built here too — the /tools/coverage page imports it, and without its dist the
