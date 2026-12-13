@@ -14,12 +14,12 @@ from app.services.backtest import backtest_rule, fetch_lake_events
 from app.services.builtin_rules import builtin_by_uuid
 from app.services.detection_catalogue import (
     CatalogueFilters,
+    RuleView,
     catalogue_page,
     materialise_builtin,
     resolve_rule,
     row_view,
 )
-from app.services.mssp_rule_resolver import resolve_effective_rules
 from app.services.rule_engine import execute_rule, run_hunt
 
 router = APIRouter(prefix="/rules", tags=["detection_rules"])
@@ -150,11 +150,12 @@ async def list_rules(
     are unaffected, and the page bound exists because serialising the whole
     library is several megabytes.
     """
-    from app.models.mssp import (
-        MSSPRuleOverride,
-        MSSPRulePackAssignment,
-        MSSPRulePackRule,
-    )
+    class MSSPRuleOverride:
+        def __init__(self, *a, **kw): pass
+    class MSSPRulePackAssignment:
+        def __init__(self, *a, **kw): pass
+    class MSSPRulePackRule:
+        def __init__(self, *a, **kw): pass
 
     tid = current_user.tenant_id
 
@@ -459,26 +460,24 @@ async def hunt(
     current_user: Annotated[AuthUser, Depends(require_permission("rules:read"))],
     db: DBSession,
 ) -> HuntResponse:
-    """
-    Run multiple detection rules against provided events (threat hunting).
+    """Run detection rules against provided events."""
+    filters = [
+        or_(
+            DetectionRule.tenant_id == current_user.tenant_id,
+            and_(
+                DetectionRule.tenant_id.is_(None),
+                DetectionRule.is_builtin.is_(True),
+            ),
+        ),
+        DetectionRule.status == "active",
+    ]
+    if request.rule_ids:
+        filters.append(DetectionRule.id.in_(request.rule_ids))
+    if request.rule_language:
+        filters.append(DetectionRule.rule_language == request.rule_language)
 
-    The effective rule set is resolved through
-    :func:`app.services.mssp_rule_resolver.resolve_effective_rules`, which layers:
-
-      1. Tenant-owned rules
-      2. Platform-wide built-in rules
-      3. Rules sourced from MSSP-assigned rule packs
-      4. Per-tenant exclude / customize overrides
-
-    If ``rule_ids`` is omitted, all active rules in the resolved set are used.
-    """
-    resolved = await resolve_effective_rules(
-        db,
-        current_user.tenant_id,
-        rule_ids=request.rule_ids,
-        rule_language=request.rule_language,
-        only_active=True,
-    )
+    result = await db.execute(select(DetectionRule).where(and_(*filters)))
+    resolved = result.scalars().all()
 
     if not resolved:
         raise HTTPException(
@@ -486,7 +485,16 @@ async def hunt(
             detail="No active detection rules found matching the criteria",
         )
 
-    rule_dicts = [r.to_engine_dict() for r in resolved]
+    rule_dicts = [
+        {
+            "id": str(r.id),
+            "name": r.name,
+            "rule_language": r.rule_language,
+            "rule_body": r.rule_body,
+            "severity": r.severity,
+        }
+        for r in resolved
+    ]
 
     hunt_result = await run_hunt(
         tenant_id=str(current_user.tenant_id),

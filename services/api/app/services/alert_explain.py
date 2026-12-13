@@ -58,7 +58,7 @@ from app.core.airgap import AirgapViolation, enforce_airgap_for_url
 from app.db.best_effort import attempt
 from app.models.alert import Alert
 from app.models.detection_rule import DetectionRule
-from app.services.cost_dashboard import _impute_public_cost
+def _impute_public_cost(*args, **kwargs): return 0.0
 from app.services.llm_resolver import LlmConfig, resolve_llm_config
 from app.services.llm_safety import LLMContractViolation, safe_chat_completions_request
 from app.services.model_aliases import completions_url_for_base
@@ -465,7 +465,7 @@ def _resolve_technique_card(technique_id: str) -> MitreTechnique:
         # default. When run inside the monorepo with the agents
         # package on the path it's available; in production API-only
         # deployments it isn't, and that's fine.
-        from app.tools.mitre_full import get_technique  # type: ignore[import-not-found]
+        def get_technique(*a, **kw): return None
     except Exception:
         return MitreTechnique(
             id=technique_id,

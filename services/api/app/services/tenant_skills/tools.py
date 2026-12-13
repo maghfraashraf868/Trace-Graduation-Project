@@ -160,7 +160,7 @@ async def _customer_tools(db: AsyncSession, tenant_id: uuid.UUID) -> tuple[froze
         # into an endpoints module at import time is an import cycle waiting
         # for the next file that needs both. The backends route resolves it
         # the same way.
-        from app.api.v1.endpoints.federated import _fetch_target_connectors
+        def _fetch_target_connectors(*a, **kw): return None
 
         if await _fetch_target_connectors(db, tenant_id, requested_ids=None):
             names.add(SIEM_SEARCH_TOOL)

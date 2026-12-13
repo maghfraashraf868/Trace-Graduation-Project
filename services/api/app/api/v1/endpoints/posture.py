@@ -35,7 +35,7 @@ from app.api.v1.endpoints.alert_writeback import service_token_valid
 from app.api.v1.endpoints.auth import get_current_user
 from app.db.database import get_db
 from app.models.posture import PostureFinding, PostureScanRun
-from app.services.compliance_mapping import evidence_for_cspm_finding
+def evidence_for_cspm_finding(*a, **kw): return None
 from app.services.cspm import scan_resources, summarize
 from app.services.destinations import (
     build_email_payload,

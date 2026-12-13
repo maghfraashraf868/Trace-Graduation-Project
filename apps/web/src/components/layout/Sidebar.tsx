@@ -158,17 +158,7 @@ const navSections: NavSection[] = [
         href: '/dashboard',
         icon: <ChartBarIcon />,
       },
-      {
-        label: 'SOC Insights',
-        href: '/dashboards/soc-insights',
-        icon: <ChartBarIcon />,
-      },
-      {
-        label: 'SOC Operations',
-        href: '/dashboards/operations',
-        icon: <ChartBarIcon />,
-      },
-    ],
+      ],
   },
   {
     title: 'Threat Operations',
@@ -192,56 +182,16 @@ const navSections: NavSection[] = [
         icon: <FolderIcon />,
       },
       {
-        label: 'Hunt',
-        href: '/hunt',
-        icon: <SearchIcon />,
-      },
-      {
-        label: 'Federated Search',
-        href: '/federated-search',
-        icon: <SearchIcon />,
-      },
-      {
-        label: 'Access Review',
-        href: '/access-review',
-        icon: <ShieldIcon />,
-      },
-      {
-        label: 'Evaluate on History',
-        href: '/evaluate',
-        icon: <ChartBarIcon />,
-      },
-      {
-        label: 'Explore',
-        href: '/explore',
-        icon: <SearchIcon />,
-      },
-      {
         label: 'Detection Rules',
         href: '/detection',
         icon: <EyeIcon />,
-      },
-      {
-        label: 'Detection Catalog',
-        href: '/detection/catalog',
-        icon: <SearchIcon />,
       },
       {
         label: 'MITRE Coverage',
         href: '/detection/coverage',
         icon: <ChartBarIcon />,
       },
-      {
-        label: 'Detection Tuning',
-        href: '/detection/tuning',
-        icon: <ChartBarIcon />,
-      },
-      {
-        label: 'Shifts',
-        href: '/shifts',
-        icon: <ClockIcon />,
-      },
-    ],
+      ],
   },
   {
     title: 'Intelligence',
@@ -261,17 +211,7 @@ const navSections: NavSection[] = [
         href: '/copilot',
         icon: <SparklesIcon />,
       },
-      {
-        label: 'Coverage Advisor',
-        href: '/coverage-advisor',
-        icon: <ShieldIcon />,
-      },
-      {
-        label: 'EASM',
-        href: '/easm',
-        icon: <ScanIcon />,
-      },
-    ],
+      ],
   },
   {
     title: 'Automation',
@@ -281,95 +221,9 @@ const navSections: NavSection[] = [
         href: '/playbooks',
         icon: <PlaybookIcon />,
       },
-      {
-        label: 'Marketplace',
-        href: '/marketplace',
-        icon: <MarketplaceIcon />,
-      },
-      {
-        label: 'File Integrity (FIM)',
-        href: '/fim',
-        icon: <FolderIcon />,
-      },
-      {
-        label: 'AI Estate',
-        href: '/ai-estate',
-        icon: <EyeIcon />,
-      },
-    ],
+      ],
   },
-  {
-    title: 'Platform',
-    items: [
-      {
-        label: 'Get started',
-        href: '/onboarding',
-        icon: <SparklesIcon />,
-      },
-      {
-        label: 'Connectors',
-        href: '/connectors',
-        icon: <PuzzleIcon />,
-      },
-      {
-        label: 'Users',
-        href: '/settings/users',
-        icon: <UsersIcon />,
-        adminOnly: true,
-      },
-      {
-        label: 'Roles & Permissions',
-        href: '/settings/rbac',
-        icon: <ShieldIcon />,
-      },
-      {
-        label: 'Two-factor auth',
-        href: '/settings/mfa',
-        icon: <ShieldIcon />,
-      },
-      {
-        label: 'Compliance',
-        href: '/compliance',
-        icon: <ShieldIcon />,
-      },
-      {
-        label: 'MSSP Dashboard',
-        href: '/mssp',
-        icon: <GlobeIcon />,
-      },
-      {
-        label: 'Team Analytics',
-        href: '/analytics/team',
-        icon: <ChartBarIcon />,
-      },
-      {
-        label: 'SLA Tracking',
-        href: '/sla',
-        icon: <ChartBarIcon />,
-      },
-      {
-        label: 'Executive Digest',
-        href: '/reports/digest',
-        icon: <DocumentReportIcon />,
-      },
-      {
-        label: 'Cost Dashboard',
-        href: '/costs',
-        icon: <CurrencyIcon />,
-      },
-      {
-        label: 'Audit Log',
-        href: '/audit',
-        icon: <EyeIcon />,
-      },
-      {
-        label: 'Settings',
-        href: '/settings',
-        icon: <CogIcon />,
-      },
-    ],
-  },
-];
+  ];
 
 export function Sidebar() {
   // Resolved server-side from the organisation this tenant belongs to. An

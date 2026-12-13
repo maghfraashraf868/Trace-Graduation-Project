@@ -42,6 +42,7 @@ from app.services.detection_catalogue import (
     catalogue_page,
     materialise_builtin,
     resolve_rule,
+    row_view,
 )
 from app.services.rule_engine import execute_rule
 

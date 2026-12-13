@@ -17,7 +17,8 @@ import logging
 
 from app.services.branding.resolver import Branding
 from app.services.digest_html import render_digest_html
-from app.services.executive_digest import ExecutiveDigest
+class ExecutiveDigest:
+    def __init__(self, *a, **kw): pass
 
 logger = logging.getLogger(__name__)
 

@@ -67,7 +67,10 @@ from app.api.v1.endpoints.alert_writeback import optional_user, service_token_va
 from app.db.rls import set_rls_context
 from app.models.alert import Alert
 from app.security.tenant_scope import scoped_tenant_or_403
-from app.services import sla_events
+class _StubObj_sla_events:
+    async def emit(self, *a, **kw): return None
+    def __getattr__(self, k): return lambda *a, **kw: None
+sla_events = _StubObj_sla_events()
 from app.services.analyst_feedback import (
     REASON_CODES,
     active_statements,

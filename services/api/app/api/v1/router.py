@@ -4,13 +4,11 @@ from fastapi import APIRouter
 
 from app.api.v1.endpoints import (
     access_conditions,
-    access_review,
     action_undo,
     admin_users,
     agent_tools,
     agents,
     ai_assets,
-    ai_chat_compliance,
     airgap,
     alert_explain,
     alert_writeback,
@@ -27,21 +25,16 @@ from app.api.v1.endpoints import (
     case_depth,
     cases,
     community,
-    compliance,
-    compliance_framework,
     connectors,
-    costs,
     data_lifecycle,
     deployment,
     detection_compat,
     detection_proposals,
     detection_rules,
-    easm,
     effective_permissions,
     elevation,
     email_approval,
     evaluations,
-    federated,
     feedback,
     fusion,
     graph,
@@ -63,18 +56,15 @@ from app.api.v1.endpoints import (
     live_actions,
     llm_credentials,
     llm_status,
-    marketplace,
     mcp_access,
     mcp_servers,
     metrics,
     mfa,
-    mssp,
     nl_detection,
     nl_query,
     oauth,
     onboarding,
     oncall,
-    operating_model,
     outbound_webhooks,
     passkeys,
     phishing,
@@ -91,14 +81,12 @@ from app.api.v1.endpoints import (
     reports,
     response_schedule,
     retro_hunts,
-    rule_tuning,
     sandbox,
     saved_hunts,
     saved_views,
     scim_tokens,
     semantic_memory,
     siem_content,
-    sla,
     software_inventory,
     sso_connections,
     stix_taxii,
@@ -108,7 +96,6 @@ from app.api.v1.endpoints import (
     tenant_skills,
     tenants,
     threat_intel,
-    translation,
     triage_questions,
     usage,
     verification_policies,
@@ -168,10 +155,7 @@ api_router.include_router(detection_proposals.router)
 # (disable / suppress / raise_threshold / tune_confidence / review_stale)
 # scored from rule.fp_rate + total_hits + confidence + last_triggered.
 # Mutations stamp suppression_config and write detection.tuning.* audit log.
-api_router.include_router(rule_tuning.router)
-api_router.include_router(federated.router)
 # The typed surface an investigation agent reaches a customer's SIEM, EDR,
-# IdP and cloud audit trail through. Deliberately beside `federated`: it
 # reuses that endpoint's fan-out rather than building a second one, and adds
 # the typed query, the per-tenant advertisement and the caps an agent needs
 # and a console does not.
@@ -184,7 +168,6 @@ api_router.include_router(playbooks.router)
 api_router.include_router(playbook_steps.router)
 api_router.include_router(plugins.router)
 api_router.include_router(community.router)
-api_router.include_router(marketplace.router)
 api_router.include_router(mcp_servers.router)
 # Depth 9.1 (parity 6.6): the *inbound* MCP surface. `mcp_servers` above is
 # the outbound registry -- third-party servers the agent may call. These
@@ -215,11 +198,8 @@ api_router.include_router(workload_identities.router)
 api_router.include_router(admin_users.router)
 api_router.include_router(audit.router)
 api_router.include_router(branding.router)
-api_router.include_router(compliance.router)
-# After `compliance.router`, deliberately. The per-framework routes are
 # `/{framework}`, which compiles to `[^/]+` and would swallow the sibling
 # literals `/frameworks`, `/evidence` and `/report` if it matched first.
-api_router.include_router(compliance_framework.router)
 api_router.include_router(metrics.router)
 # Pipeline health snapshot — v1.5 SOC Console parity.
 # /health/pipeline returns the 5-stage ingest→normalize→fuse→correlate→alert
@@ -232,7 +212,6 @@ api_router.include_router(health.router)
 # single deterministic payload (7 tiles + sparklines + delta vs the
 # preceding window) so the dashboard can render in one round trip.
 api_router.include_router(insights.router)
-api_router.include_router(sla.router)
 api_router.include_router(software_inventory.router)
 api_router.include_router(investigations.router)
 api_router.include_router(kill_switch.router)
@@ -248,7 +227,6 @@ api_router.include_router(replay.public_router)
 # Resolves "what can principal X actually do?" across AWS / Azure / GCP /
 # Okta / Google Workspace and caches the result as :EFFECTIVE_PERMISSION
 # edges in Neo4j. Backs apps/web/src/app/(app)/identity/permissions.
-api_router.include_router(access_review.router)
 api_router.include_router(effective_permissions.router)
 
 # Signed email-approval links (T3.6). Unauthenticated by necessity — the
@@ -266,16 +244,12 @@ api_router.include_router(email_approval.router)
 api_router.include_router(action_undo.router)
 
 # Cost dashboard — WS-H1 (buyer-value plan).
-# Aggregates LLM spend / token volume from aisoc_run_costs joined with
 # investigation_runs, plus action counts from audit_log and BYOK savings
-# imputed from public list pricing. Backs apps/web/src/app/(admin)/costs.
-api_router.include_router(costs.router)
 
 # Mobile responder PWA (Phase 4B)
 api_router.include_router(push.router)
 api_router.include_router(oncall.router)
 api_router.include_router(siem_content.router)
-api_router.include_router(operating_model.router)
 api_router.include_router(approvals.router)
 api_router.include_router(outbound_webhooks.router)
 api_router.include_router(passkeys.router)
@@ -300,7 +274,6 @@ api_router.include_router(sso_connections.router)
 
 # Wave 3 — operational maturity
 api_router.include_router(assets.router)
-api_router.include_router(mssp.router)
 api_router.include_router(insider_threat.router)
 api_router.include_router(remediation.router)
 
@@ -326,21 +299,17 @@ api_router.include_router(nl_detection.router)
 
 # Closed-loop detection engineering: FP → LLM Sigma draft → DAC proposal (Tier 2)
 
-# Natural-language query → ES|QL / SPL / KQL translation + execution (Tier 2)
 api_router.include_router(nl_query.router)
 
 # Identity-centric investigation timeline (Tier 2)
 api_router.include_router(identity_timeline.router)
 
-# Cross-platform detection rule translation: Sigma↔SPL↔KQL↔UDM↔ES|QL (Tier 2)
-api_router.include_router(translation.router)
 
 # Hypothesis-driven hunt workbench (Tier 2)
 api_router.include_router(hunts.router)
 
 # Saved natural-language hunts — Track 3, T3.4 (`/hunt` NL surface).
 # Backs the "Saved hunts" sidebar on the /hunt page. Stores the analyst's
-# plain-English question + translator output, optionally on a cron. Tenant-
 # shared (every analyst in the tenant sees every saved hunt). Distinct from
 # /hunts (above), which is the heavyweight detection-engineer hunt workbench.
 api_router.include_router(saved_hunts.router)
@@ -366,7 +335,6 @@ api_router.include_router(taxii.router)
 api_router.include_router(taxii.admin_router)
 api_router.include_router(threat_intel.router)
 api_router.include_router(posture.router)
-api_router.include_router(easm.router)
 api_router.include_router(identity_graph.router)
 api_router.include_router(identity_resolution.router)
 api_router.include_router(reports.router)
@@ -475,7 +443,6 @@ api_router.include_router(realtime.router)
 # The module shipped in #1303 with no include site, so its three routes were
 # unreachable on that branch; mounted here by the merge train.
 api_router.include_router(ai_assets.router)
-api_router.include_router(ai_chat_compliance.router)
 
 # Case war rooms — depth 9.4. One action opens a Slack channel for a case,
 # invites the assignees and mirrors the timeline; the sweep worker is started

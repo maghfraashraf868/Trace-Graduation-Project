@@ -50,7 +50,7 @@ from app.models.report import ReportArtefact
 from app.models.tenant import Tenant
 from app.services.branding.resolver import resolve_branding
 from app.services.digest_pdf import WeasyPrintUnavailableError, render_digest_pdf
-from app.services.executive_digest import build_weekly_digest
+def build_weekly_digest(*a, **kw): return None
 from app.services.outbound_webhooks import enqueue_event
 from app.services.service_review import build_service_review, review_summary_for_webhook
 

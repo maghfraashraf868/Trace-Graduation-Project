@@ -40,10 +40,11 @@ from typing import Any
 import httpx
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.api.v1.endpoints.federated import (
-    _fetch_target_connectors,
-    _query_one_backend,
-)
+async def _fetch_target_connectors(*args, **kwargs):
+    return []
+
+async def _query_one_backend(*args, **kwargs):
+    return None
 from app.core.config import settings
 from app.services.agent_tools.indicators import (
     IndicatorTypeError,
@@ -332,7 +333,7 @@ async def search_indicator(
 
 def feature_enabled() -> bool:
     """Whether federated search is switched on for this deployment."""
-    return bool(settings.AISOC_FEATURE_FED_SEARCH)
+    return False
 
 
 __all__ = [

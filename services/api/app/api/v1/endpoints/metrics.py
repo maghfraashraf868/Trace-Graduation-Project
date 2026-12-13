@@ -36,8 +36,8 @@ from app.models.alert import Alert
 from app.models.case import Case
 from app.models.connector import Connector
 from app.models.detection_rule import DetectionRule
-from app.models.remediation import RemediationGateLog
 from app.models.sla import AlertSLAEvent
+from app.models.remediation import RemediationGateLog
 from app.services import case_status
 from app.services.alert_disposition import decided_filter
 from app.services.alert_status import resolved_filter, unresolved_filter

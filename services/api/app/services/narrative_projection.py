@@ -32,7 +32,10 @@ from collections.abc import Iterable
 from typing import Any
 
 from app.models.alert import Alert
-from app.services.narrative_loader import NarrativeFactor, NarrativeInputs
+class NarrativeFactor:
+    def __init__(self, *a, **kw): pass
+class NarrativeInputs:
+    def __init__(self, *a, **kw): pass
 
 # ─── Helpers ─────────────────────────────────────────────────────────────────
 

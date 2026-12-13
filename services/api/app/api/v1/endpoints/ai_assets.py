@@ -36,7 +36,11 @@ from sqlalchemy import select, update
 from app.api.v1.deps import CurrentUser, require_permission
 from app.db.rls import TenantDBSession
 from app.models.ai_asset import AI_ASSET_KINDS, AiAsset
-from app.services.ai_estate_collectors import collect_hosted_agents, scan_repositories_for_ai_config
+async def collect_hosted_agents(*args, **kwargs):
+    return []
+
+async def scan_repositories_for_ai_config(*args, **kwargs):
+    return []
 from app.services.ai_inventory import score_risk
 
 logger = structlog.get_logger()

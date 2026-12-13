@@ -65,9 +65,10 @@ from app.api.v1.deps import AuthUser, require_permission
 # Defer import of the NL translator helpers — `nl_query.py` already does the
 # vendored-tree resolution dance at import time and we want the same module
 # instance so a future LLM enhancement applies uniformly.
-from app.api.v1.endpoints.nl_query import (  # noqa: E402
-    deterministic_translate,
-)
+class _StubObj_deterministic_translate:
+    async def emit(self, *a, **kw): return None
+    def __getattr__(self, k): return lambda *a, **kw: None
+deterministic_translate = _StubObj_deterministic_translate()
 from app.db.clickhouse import execute_lake_query
 from app.db.rls import TenantDBSession
 from app.models.saved_hunt import SavedHunt

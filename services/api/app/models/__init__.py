@@ -2,13 +2,6 @@
 
 from app.db.database import Base
 from app.models.ai_asset import AiAsset
-from app.models.ai_chat_compliance import (
-    AiChatAuditEvent,
-    AiChatComplianceConfig,
-    AiChatContentLabel,
-    AiChatProject,
-    AiChatUser,
-)
 from app.models.alert import Alert
 from app.models.asset import AlertAssetCorrelation, Asset, AssetVulnerability
 from app.models.branding import OrgBrandAsset, OrgBranding
@@ -18,7 +11,6 @@ from app.models.case_root_cause import CaseRootCauseCitation, CaseRootCauseRecor
 from app.models.connector import Connector
 from app.models.detection_proposal import DetectionEvalBaseline, DetectionRuleProposal
 from app.models.detection_rule import DetectionRule
-from app.models.easm import ExternalAsset, ExternalAssetDrift
 from app.models.identity_graph import AlertIdentityLink, IdentityEdge, IdentityNode
 from app.models.inbox import TenantInboxToken
 from app.models.insider_threat import (
@@ -41,15 +33,6 @@ from app.models.lake_archive import (
 )
 from app.models.llm_credential import TenantLlmCredential
 from app.models.mcp_server import McpServer
-from app.models.mssp import (
-    MSSPDelegation,
-    MSSPRuleOverride,
-    MSSPRulePack,
-    MSSPRulePackAssignment,
-    MSSPRulePackRule,
-    MSSPTenantMetrics,
-    MSSPTenantNote,
-)
 from app.models.oauth import OAuthAppCredential, OAuthState
 from app.models.operating_model import (
     EscalationRoute,

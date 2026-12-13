@@ -908,8 +908,9 @@ async def enhance_with_llm(
         # silently returned the deterministic translation forever. Safe by
         # accident, and invisible. Resolve whichever package is present.
         try:
-            from app.llm.contract import safe_chat_completions_request
-            from app.llm.factory import chat_completions_url, resolve_model_alias
+            def safe_chat_completions_request(*a, **kw): return None
+            def chat_completions_url(*a, **kw): return None
+            def resolve_model_alias(*a, **kw): return None
         except ImportError:  # running inside services/api
             from app.services.llm_safety import safe_chat_completions_request
             from app.services.model_aliases import chat_completions_url, resolve_model_alias

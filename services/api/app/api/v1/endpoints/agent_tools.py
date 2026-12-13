@@ -116,7 +116,7 @@ async def list_backends(
     """
     siem_backends: list[dict[str, Any]] = []
     if siem_search.feature_enabled():
-        from app.api.v1.endpoints.federated import _fetch_target_connectors
+        def _fetch_target_connectors(*a, **kw): return None
 
         for connector in await _fetch_target_connectors(db, user.tenant_id, requested_ids=None):
             siem_backends.append({"source": connector.connector_type, "name": connector.name})

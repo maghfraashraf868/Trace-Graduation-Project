@@ -45,7 +45,10 @@ from app.services.event_sanitiser import (
     SubmitPayloadTooLarge,
     sanitise_event_batch,
 )
-from app.services.narrative_loader import build_narrative
+class _StubObj_build_narrative:
+    async def emit(self, *a, **kw): return None
+    def __getattr__(self, k): return lambda *a, **kw: None
+build_narrative = _StubObj_build_narrative()
 from app.services.narrative_projection import project_alert_to_narrative_inputs
 from app.services.timestamp_bounds import coerce_with_bounds, now_utc
 

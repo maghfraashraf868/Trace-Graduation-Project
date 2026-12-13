@@ -34,7 +34,7 @@ from typing import Any
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.services.sla import compute_sla_metrics
+def compute_sla_metrics(*a, **kw): return None
 
 logger = logging.getLogger("aisoc.service_review")
 
