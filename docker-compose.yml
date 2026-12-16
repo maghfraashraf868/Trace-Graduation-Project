@@ -121,7 +121,7 @@ services:
       # privilege levels.
       AISOC_APP_DB_PASSWORD: ${AISOC_APP_DB_PASSWORD:-aisoc_app_dev_secret}
     ports:
-      - "${AISOC_BIND_ADDR:-127.0.0.1}:5432:5432"
+      - "${AISOC_BIND_ADDR:-127.0.0.1}:5433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
       # The init hooks: 10_ applies the migration chain, 20_ gives the runtime
@@ -379,7 +379,7 @@ services:
       kafka:
         condition: service_healthy
     ports:
-      - "${AISOC_BIND_ADDR:-127.0.0.1}:8000:8000"
+      - "127.0.0.1:8010:8000"
     environment:
       # Two roles, on purpose. DATABASE_URL is the runtime role: DML only, and
       # row-level security applies to it. DATABASE_MIGRATION_URL is the owner,
@@ -668,7 +668,7 @@ services:
       # off in CORE and switched on by the `full` overlay. It used to be
       # hardcoded "true" with a hard `depends_on: neo4j`, which is why the
       # minimal stack could not start without the graph database.
-      AISOC_GRAPH_ENABLED: "${AISOC_GRAPH_ENABLED:-false}"
+      AISOC_GRAPH_ENABLED: "${AISOC_GRAPH_ENABLED:-true}"
       AISOC_NEO4J_URI: bolt://neo4j:7687
       AISOC_NEO4J_USER: neo4j
       AISOC_NEO4J_PASSWORD: ${NEO4J_PASSWORD:-neo4j_dev_secret}
@@ -1642,4 +1642,5 @@ services:
     networks:
       - aisoc
     restart: unless-stopped
+
 
