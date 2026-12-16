@@ -63,6 +63,23 @@ _QUERY_TIMEOUT_SECONDS = 1.5
 
 SkewState = Literal["current", "skewed", "unknown"]
 
+# Previously applied migrations intentionally retired with removed features.
+RETIRED_MIGRATIONS = {
+    "005_compliance.sql",
+    "006_compliance_frameworks.sql",
+    "007_sla.sql",
+    "012_mssp_console.sql",
+    "013_compliance_evidence.sql",
+    "023_mssp_detection_scoping.sql",
+    "024_easm.sql",
+    "056_marketplace_v3.sql",
+    "058_mssp_organizations.sql",
+    "063_cost_provenance.sql",
+    "077_mssp_row_level_security.sql",
+    "146_ai_chat_compliance.sql",
+    "173_soc_shifts.sql",
+}
+
 
 @dataclass(frozen=True)
 class SchemaSkew:
@@ -132,7 +149,7 @@ def evaluate_skew(
         )
 
     pending = [name for name in ordered if name not in applied]
-    extra = sorted(applied - set(ordered))
+    extra = sorted(applied - set(ordered) - RETIRED_MIGRATIONS)
     # The high-water mark is the last applied migration in apply order, which
     # is what an operator compares against a release's migration list. Taking
     # max() of the applied set would be the same thing only while every

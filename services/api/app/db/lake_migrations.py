@@ -31,6 +31,7 @@ migration that would need it rather than assumed.
 
 from __future__ import annotations
 
+import asyncio
 import logging
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
@@ -246,19 +247,15 @@ MIGRATIONS: tuple[LakeMigration, ...] = (
 
 
 async def _execute(client: Any, sql: str, params: dict[str, Any] | None = None) -> Any:
-    """Run one statement against whichever ClickHouse client shape we have.
-
-    The async driver exposes `execute`; the HTTP client exposes `command`.
-    Both are in use across this repo depending on the service, and a
-    migration runner that only speaks one of them is a runner that silently
-    does not run in half the deployments.
-    """
+    """Run synchronous ClickHouse client calls in a worker thread."""
     if hasattr(client, "execute"):
-        return await client.execute(sql, params or {})
+        return await asyncio.to_thread(client.execute, sql, params or {})
     if hasattr(client, "command"):
-        return await client.command(sql)
-    raise TypeError(f"{type(client).__name__} exposes neither execute() nor command(); the lake migration runner cannot drive it")
-
+        return await asyncio.to_thread(client.command, sql)
+    raise TypeError(
+        f"{type(client).__name__} exposes neither execute() nor command(); "
+        "the lake migration runner cannot drive it"
+    )
 
 async def applied_ids(client: Any) -> set[str]:
     """Migration ids this lake already has.
@@ -292,14 +289,15 @@ async def _record(client: Any, migration: LakeMigration, statements: int) -> Non
     await _execute(
         client,
         f"INSERT INTO {MIGRATION_TABLE} (migration_id, description, applied_at, statements) VALUES",
-        {
-            "migration_id": migration.id,
-            "description": migration.description,
-            "applied_at": datetime.now(UTC),
-            "statements": statements,
-        },
+        [
+            (
+                migration.id,
+                migration.description,
+                datetime.now(UTC),
+                statements,
+            )
+        ],
     )
-
 
 async def run_migrations(client: Any, *, strict: bool = True) -> list[str]:
     """Apply every unapplied migration in order. Returns the ids applied.
